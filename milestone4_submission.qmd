@@ -1,0 +1,71 @@
+---
+title: "Taipei Housing Prices"
+subtitle: "Milestone 4 | Team 14"
+format:
+  pdf:
+    geometry: margin=0.85in
+    fontsize: 11pt
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+**Research question.** How does the high-rise versus walk-up price-per-ping gap change after adjustment for district and floor area?
+
+```{r}
+s <- read.csv("data/processed/taipei_residential_sales.csv", fileEncoding="UTF-8")
+d <- subset(s, year==2026 & building_group %in% c("Walk-up apartment","High-rise (11+ floors)") &
+  is.finite(price_per_ping_10k_ntd) & price_per_ping_10k_ntd>0 &
+  is.finite(FAREA) & FAREA>0 & !is.na(DISTRICT) & nzchar(DISTRICT))
+d$building_group <- factor(d$building_group,levels=c("Walk-up apartment","High-rise (11+ floors)"))
+d$DISTRICT <- factor(d$DISTRICT)
+d$y <- log(d$price_per_ping_10k_ntd)
+d$area <- log(d$FAREA)
+n <- nrow(d)
+nh <- sum(d$building_group=="High-rise (11+ floors)")
+stopifnot(n==247,nh==158)
+forms <- list(y~building_group,y~building_group+DISTRICT,y~building_group+DISTRICT+area)
+models <- lapply(forms,lm,data=d)
+X <- lapply(models,model.matrix)
+gap <- function(b) 100*expm1(b)
+est <- vapply(models,function(m)gap(coef(m)[2]),numeric(1))
+# Deterministic LCG matching independent audit; integer operations exact in doubles.
+state <- 2026
+next_u <- function() {
+ state <<- (1664525*state+1013904223) %% 4294967296
+ state/4294967296
+}
+B <- 5000L
+boot <- matrix(NA_real_,B,3)
+for (b in seq_len(B)) {
+ ix <- floor(vapply(seq_len(n),function(i)next_u(),numeric(1))*n)+1L
+ for (j in seq_along(models)) {
+  fit <- lm.fit(X[[j]][ix,,drop=FALSE],d$y[ix])
+  if(fit$rank==ncol(X[[j]]) && is.finite(fit$coefficients[2])) boot[b,j] <- gap(fit$coefficients[2])
+ }
+}
+valid <- colSums(is.finite(boot))
+stopifnot(all(valid>=.99*B))
+ci <- apply(boot,2,quantile,probs=c(.025,.975),na.rm=TRUE)
+fmt <- function(x) sprintf("%.1f",x)
+tab <- data.frame(Model=c("1. Building type","2. + District","3. + Log floor area"),
+  "Gap (%)"=fmt(est),"95% bootstrap CI (%)"=paste(fmt(ci[1,]),"to",fmt(ci[2,])),
+  N=rep(n,3),check.names=FALSE)
+knitr::kable(tab,row.names=FALSE,caption="High-rise price gap relative to walk-up apartments")
+sens <- function(z) gap(coef(lm(forms[[3]],data=z))[2])
+p <- subset(d,UPNOTE=="否")
+h <- subset(d,PBUILD=="住家用")
+ph <- subset(d,UPNOTE=="否" & PBUILD=="住家用")
+np <- sum(d$UPNOTE=="是",na.rm=TRUE)
+```
+
+One row is one recorded sale in the two building-type categories. All models use the same `r n` eligible 2026 sales (`r nh` high-rise, `r n-nh` walk-up) from RPWeekData(1151103). Reported price per ping is in NT$10,000 per ping; the gap is the exponentiated log-price coefficient minus one, expressed as a percentage. The 95% percentile bootstrap intervals use 5,000 transaction-level resamples; full-rank fits retained: `r paste(valid,collapse=", ")`. Inference assumes independent transactions, not a representative random sample of Taipei.
+
+## Interpretation and next steps
+
+High-rise sales have an estimated `r fmt(est[1])`% higher geometric mean price per ping than walk-ups before adjustment. The gap falls to `r fmt(est[2])`% after accounting for district and to `r fmt(est[3])`% after also accounting for floor area (95% bootstrap CI: `r fmt(ci[1,3])`% to `r fmt(ci[2,3])`%). Thus, within the model, high-rises are associated with higher prices per ping at the same district and reported area. This is an association, not a causal effect.
+
+The result is interesting because adjustment reduces the estimated gap by `r fmt(est[1]-est[3])` percentage points, yet a positive difference remains. The sample is not restricted to residential use and `r np` unit prices include parking. The Model 3 gap is `r fmt(sens(p))`% excluding parking-inclusive prices (n=`r nrow(p)`), `r fmt(sens(h))`% for explicitly residential use (n=`r nrow(h)`), and `r fmt(sens(ph))`% with both restrictions (n=`r nrow(ph)`); magnitude therefore depends on sample definition. Next we will expand historical coverage, assess building use and parking consistently, and investigate district variation and MRT accessibility.
+
+Source: [Taipei City Actual Price Weekly Data](https://data.gov.taipei/dataset/detail?id=a9a97996-3a55-46c8-9076-e5ebdefad6dc).
