@@ -104,12 +104,13 @@ shuffle <- function(z) {
   }
   z
 }
-districts <- sort(unique(as.character(d$DISTRICT)),method='radix')
+# Convert native Windows character encoding before deterministic sorting.
+districts <- sort(unique(enc2utf8(as.character(d$DISTRICT))), method = 'radix')
 errors <- vector('list',3)
 for(rep_id in 1:20) {
   fold <- integer(n)
   for(dis in districts) {
-    ix <- shuffle(which(d$DISTRICT==dis))
+    ix <- shuffle(which(enc2utf8(as.character(d$DISTRICT)) == dis))
     fold[ix] <- rep(shuffle(1:5),length.out=length(ix))
   }
   for(k in 1:5) {
