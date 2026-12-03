@@ -1,0 +1,140 @@
+---
+title: "Taipei Housing Prices"
+subtitle: "Milestone 4 | Team 14"
+format:
+  pdf:
+    geometry: margin=0.8in
+    fontsize: 11pt
+    include-in-header:
+      text: |
+        \usepackage{float}
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+**Research question.** How does the high-rise versus walk-up price-per-ping gap change after adjusting for district and floor area?
+
+```{r}
+# Run from the repository root after script/1_prepare_data.R.
+sales <- read.csv("data/processed/taipei_residential_sales.csv",
+                  fileEncoding = "UTF-8", stringsAsFactors = FALSE)
+d <- subset(sales, year == 2026 &
+  building_group %in% c("Walk-up apartment", "High-rise (11+ floors)") &
+  is.finite(price_per_ping_10k_ntd) & price_per_ping_10k_ntd > 0 &
+  is.finite(FAREA) & FAREA > 0 & !is.na(DISTRICT) & nzchar(DISTRICT))
+d$building_group <- factor(d$building_group,
+  levels = c("Walk-up apartment", "High-rise (11+ floors)"))
+d$DISTRICT <- factor(d$DISTRICT)
+d$log_price <- log(d$price_per_ping_10k_ntd)
+d$log_area <- log(d$FAREA)
+n <- nrow(d)
+stopifnot(n==247)
+nh <- sum(d$building_group == "High-rise (11+ floors)")
+nw <- n - nh
+forms <- list(log_price ~ building_group,
+  log_price ~ building_group + DISTRICT,
+  log_price ~ building_group + DISTRICT + log_area)
+labels <- c("1. Building type", "2. + District", "3. + Log floor area")
+models <- lapply(forms, lm, data = d)
+X <- lapply(models, model.matrix)
+y <- d$log_price
+term <- "building_groupHigh-rise (11+ floors)"
+gap <- function(b) 100 * expm1(b)
+est <- vapply(models, function(m) gap(coef(m)[term]), numeric(1))
+# Explicit seeded LCG permits exact resampling across R and independent audit.
+# Products are below 2^53, so these integer operations are exact in doubles.
+state <- 2026
+next_u <- function() {
+  state <<- (1664525 * state + 1013904223) %% 4294967296
+  state / 4294967296
+}
+B <- 5000L
+boot <- matrix(NA_real_, B, length(models))
+for (b in seq_len(B)) {
+  ix <- floor(vapply(seq_len(n), function(i) next_u(), numeric(1)) * n) + 1L
+  for (j in seq_along(models)) {
+    fit <- lm.fit(X[[j]][ix, , drop = FALSE], y[ix])
+    if (fit$rank == ncol(X[[j]]) && is.finite(fit$coefficients[2]))
+      boot[b, j] <- gap(fit$coefficients[2])
+  }
+}
+valid <- colSums(is.finite(boot))
+stopifnot(all(valid >= 0.99 * B))
+ci <- apply(boot, 2, quantile, probs = c(.025, .975), na.rm = TRUE)
+result <- data.frame(Model = labels, `Gap (%)` = sprintf("%.1f", est),
+  `95% bootstrap CI (%)` = sprintf("%.1f to %.1f", ci[1,], ci[2,]),
+  N = vapply(models, nobs, numeric(1)), check.names = FALSE)
+knitr::kable(result, row.names = FALSE, position = "H", caption = "High-rise price gap relative to walk-up apartments")
+```
+
+One row is one recorded sale in the two building-type categories (not restricted to residential use). All models use the same `r n` eligible 2026 transactions (`r nh` high-rise, `r nw` walk-up), from the Taipei weekly snapshot RPWeekData(1151103). The outcome is log reported price per ping (NT$10,000 per ping); the reported gap is $100(e^{\hat\beta}-1)$, a percentage difference in conditional geometric mean prices. The intervals are transaction-level percentile bootstrap intervals from `r B` resamples; full-rank fits retained: `r paste(valid, collapse = ", ")` respectively. They assume independent transactions and do not correct for snapshot selection.
+
+## Interpretation and next steps
+
+High-rise apartments have an estimated `r sprintf("%.1f", est[1])`% higher geometric mean price per ping than walk-ups before adjustment. The gap falls to `r sprintf("%.1f", est[2])`% after accounting for district and to `r sprintf("%.1f", est[3])`% after also accounting for floor area (95% bootstrap CI: `r sprintf("%.1f", ci[1,3])`% to `r sprintf("%.1f", ci[2,3])`%). Thus, among recorded sales in the same district and with the same floor area, high-rises are associated with higher prices per ping. These are associations, not causal effects.
+
+The result is interesting because adjustment reduces the estimated gap by `r sprintf("%.1f", est[1]-est[3])` percentage points, but a substantial difference remains. Unmeasured attributes such as age, renovation, building quality and micro-location may contribute; the weekly snapshot does not represent the entire market. Next, we plan to harmonize parking and registered use, expand historical coverage, compare adjusted gaps across time and districts, and assess whether MRT accessibility improves prediction on held-out transactions.
+
+\newpage
+
+## Supporting evidence
+
+```{r}
+#| fig-width: 6.4
+#| fig-height: 2.1
+#| fig-align: center
+#| fig-cap: "Estimated gaps with 95% percentile bootstrap intervals."
+par(mar=c(3.3,9,0.7,1),mgp=c(2,0.6,0),las=1)
+plot(est,3:1,xlim=c(0,80),ylim=c(.5,3.5),yaxt='n',xlab='High-rise price gap (%)',ylab='',pch=19,col='#235B78',bty='n')
+axis(2,at=3:1,labels=c('Building type','+ District','+ Log area'),tick=FALSE)
+abline(v=0,lty=2,col='gray60')
+segments(ci[1,],3:1,ci[2,],3:1,col='#235B78',lwd=2)
+points(est,3:1,pch=19,col='#235B78')
+```
+
+```{r}
+# Identical district-stratified, repeated five-fold splits for all models.
+state <- 2027
+shuffle <- function(z) {
+  if(length(z)>1) for(i in seq.int(length(z),2)) {
+    j <- floor(next_u()*i)+1L
+    tmp <- z[i]; z[i] <- z[j]; z[j] <- tmp
+  }
+  z
+}
+districts <- sort(unique(as.character(d$DISTRICT)),method='radix')
+errors <- vector('list',3)
+for(rep_id in 1:20) {
+  fold <- integer(n)
+  for(dis in districts) {
+    ix <- shuffle(which(d$DISTRICT==dis))
+    fold[ix] <- rep(shuffle(1:5),length.out=length(ix))
+  }
+  for(k in 1:5) {
+    tr <- fold!=k; te <- !tr
+    for(j in 1:3) {
+      fit <- lm.fit(X[[j]][tr,,drop=FALSE],y[tr])
+      stopifnot(fit$rank==ncol(X[[j]]))
+      errors[[j]] <- c(errors[[j]],y[te]-drop(X[[j]][te,,drop=FALSE]%*%fit$coefficients))
+    }
+  }
+}
+stopifnot(all(lengths(errors)==20*n))
+rmse <- vapply(errors,function(e)sqrt(mean(e^2)),numeric(1))
+mae <- vapply(errors,function(e)mean(abs(e)),numeric(1))
+knitr::kable(data.frame(Model=labels,RMSE=sprintf('%.3f',rmse),MAE=sprintf('%.3f',mae)),row.names=FALSE,position='H',caption='Held-out prediction errors (log price per ping)')
+```
+
+Repeated five-fold cross-validation (20 repeats) predicts each transaction once per repeat from a model fitted without that fold. District improves prediction; adding floor area does not improve held-out RMSE further. These are log-scale errors, not NT dollars. In-sample R-squared increases from `r paste(sprintf("%.3f",vapply(models,function(m)summary(m)$r.squared,numeric(1))),collapse=" to ")`.
+
+```{r}
+subs <- list('Original sample'=d,'Parking-inclusive prices excluded'=subset(d,UPNOTE=='否'),'Explicit residential use only'=subset(d,PBUILD=='住家用'),'Both restrictions'=subset(d,UPNOTE=='否' & PBUILD=='住家用'))
+sg <- vapply(subs,function(z)gap(coef(lm(forms[[3]],data=z))[2]),numeric(1))
+knitr::kable(data.frame(Sample=names(subs),N=vapply(subs,nrow,integer(1)),`Model 3 gap (%)`=sprintf('%.1f',sg),check.names=FALSE),row.names=FALSE,position='H',caption='Sensitivity to sample definition')
+```
+
+The positive gap persists, but its magnitude is sensitive to registered building use and parking treatment. The audit found `r sum(d$UPNOTE=="是",na.rm=TRUE)` parking-inclusive unit prices (`r sum(d$UPNOTE=="是" & d$building_group=="High-rise (11+ floors)",na.rm=TRUE)` high-rise) and `r sum(duplicated(d))` exact duplicate rows, with `r sum(duplicated(d[c("DISTRICT","LOCATION","SDATE","TPRICE","FAREA")]))` duplicate district/address/date/price/area keys. These checks do not establish causal effects or market-wide representativeness.
+
+Source: [Taipei City Actual Price Weekly Data](https://data.gov.taipei/dataset/detail?id=a9a97996-3a55-46c8-9076-e5ebdefad6dc). Reproduction: `Rscript script/1_prepare_data.R`, then render this QMD from the repository root.
