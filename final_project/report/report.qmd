@@ -1,0 +1,158 @@
+---
+format:
+  html:
+    theme: none
+    css: style.css
+    embed-resources: true
+    page-layout: full
+pagetitle: "Space or access? | Team 14"
+execute:
+  echo: false
+  message: false
+  warning: false
+---
+
+```{r}
+source("visuals.R", local=TRUE, encoding="UTF-8")
+```
+
+::::: {.page}
+::: {.kicker}
+NTHU • PBA   /   Team 14 [01   /   04]{.folio}
+:::
+
+# Space or access?
+
+::: {.lead}
+How much closer to a Taipei MRT entrance corresponds to the price premium for a disclosed rooftop extension (頂樓加蓋)?
+:::
+
+::: {.calloutbox}
+**About 300 metres for a 30-ping walk-up.** Two models put the equivalent at 292 and 345 metres. These estimates compare prices. Buyers were never asked how far they would walk.
+:::
+
+A rooftop extension may offer space beyond the area recorded at sale. We expected this space to matter more in a small home. To give the premium a familiar unit, we ask how much shorter the straight-line distance to an MRT entrance would correspond to the same percentage difference in price per ping.
+
+::: {.caption}
+Figure 1   /   The smaller the home, the larger the estimated distance
+:::
+
+![](figures/distance.png){fig-alt="At 20, 30 and 40 ping, MRT equivalents are 793, 345 and 28 metres in M5 versus 460, 292 and 173 with building-specific slopes."}
+
+::: {.note}
+The two specifications agree most closely at 30 ping. At 40 ping the M5 interval crosses zero. The estimated magnitude at either end depends on the model.
+:::
+
+::: {.caption}
+Table 1   /   Top-floor walk-ups, adjusted M5 estimates
+:::
+
+```{r}
+#| results: asis
+headline()
+```
+
+The 30-ping estimate compares similar top-floor walk-ups with and without an explicit extension note. The 4.94% premium corresponds to 345 metres of MRT proximity. The 95% interval is 255–439 metres. A blank note can hide an extension.
+:::::
+
+::::: {.page}
+::: {.kicker}
+NTHU • PBA   /   Team 14 [02   /   04]{.folio}
+:::
+
+## What the sales records show
+
+Lin and Lin (2014) found that MRT proximity was associated with Taipei home prices in some school markets. A Taiwanese analysis by 有數 compared walk-up floors and showed that rooftop additions can narrow the apparent fifth-floor discount. We connect these questions by converting a rooftop premium into a distance and checking how the answer varies by recorded area.
+
+### From 70,168 residential sales to 55,975 usable observations
+
+Each row represents a Taipei sale. We used Ministry of the Interior transaction records dated 2021 Q1 to 2026 Q3, with incomplete coverage in 2026. We screened for residential sales, excluding flagged duplicate candidates, selected related-party sales and questionable dates. The releases do not cover every transaction in Taipei.
+
+Of 70,168 screened sales, 69,148 had a unique door location. Requiring the common model fields, including building age and relative floor, left 55,975 sales at 27,455 addresses. Our target group contains **4,555 top-floor walk-up sales**, including 2,344 with the exact phrase 頂樓加蓋 in the remarks.
+
+::: {.caption}
+Figure 2   /   Unadjusted prices in top-floor walk-ups
+:::
+
+![](figures/medians.png){fig-alt="In five recorded area bands, median prices per ping are higher when an extension is mentioned."}
+
+At 25 to under 30 ping, the median was NT$568,030 per ping with a disclosure and NT$533,320 without one. The gap is positive in all five bands, but age and location could differ between groups. The adjusted estimates address some of those differences.
+
+### What counts as space and access?
+
+One ping is approximately 3.31 m². We use reported transaction area, which may include parking. We cannot observe actual rooftop area. We linked doors to current Taipei City address, MRT entrance and waste-service data. Straight-line distances omit walking barriers, and current locations may differ from those at sale.
+
+The R code refits the main and regional models. The alternative model lets building classes have different MRT and age slopes, size curves and extension-by-size relationships. The reported intervals describe uncertainty within each specification.
+:::::
+
+::::: {.page}
+::: {.kicker}
+NTHU • PBA   /   Team 14 [03   /   04]{.folio}
+:::
+
+## How we make the comparison
+
+We fit five regressions of log price per ping on the same sales. M5 allows the associations of top-floor status, rooftop disclosure and evening truck distance to vary by building type. A rooftop disclosure × log(area / 30) term allows the premium to vary with size. All three building classes inform the shared slopes.
+
+::: {.caption}
+Table 2   /   Do additional features improve prediction?
+:::
+
+```{r}
+#| results: asis
+performance()
+```
+
+::: {.note}
+Adjusted R² uses log prices. Root mean squared error (RMSE) and mean absolute error (MAE) use NT$10,000 per ping. Lower errors indicate better predictions.
+:::
+
+M2 delivers most of the improvement. M5 has the lowest test RMSE, but it improves on M3 by only 0.061, around NT$610 per ping. Interactions are useful here because they reveal differences between groups. The highest predicted price decile remains difficult to predict, with RMSE of 30.90.
+
+### Why the 30-ping result is 345 metres
+
+M5 estimates a 4.94% price premium for a recorded extension and a 1.41% increase per 100 metres closer to an entrance. Because we model log prices, we compare the two coefficients on that scale.
+
+::: {.calloutbox}
+**Equivalent metres** = 100 × log(1.04942) / log(1.01407) ≈ **345 m**.
+:::
+
+We use 95% Fieller intervals for the ratio, allowing for covariance between the two estimates. We cluster uncertainty by address. Apartment sizes are scenarios for the fitted model. The model does not measure what any buyer would pay for a particular extension.
+
+### Checks against overfitting
+
+We used the same five folds for each model, repeating the split five times. We kept all sales at each address together and used training residuals to convert predictions back to prices. This tests unseen addresses within the period, not future sales.
+
+:::::
+
+::::: {.page}
+::: {.kicker}
+NTHU • PBA   /   Team 14 [04   /   04]{.folio}
+:::
+
+## Why the district matters
+
+Districts can differ in both the price of extra space and the value of MRT access. We allowed local slopes for age and MRT proximity, plus local top-floor and rooftop associations for walk-ups. The size gradient remains shared.
+
+::: {.caption}
+Figure 3   /   Four illustrative districts at 30 ping
+:::
+
+![](figures/districts.png){fig-alt="Zhongshan 293 metres, Neihu 392, Wenshan 658 and Beitou 1131, with wide intervals."}
+
+Zhongshan and Beitou have similar rooftop premiums (9.32% and 10.14%). But 100 metres closer to the MRT corresponds to 3.08% in Zhongshan and 0.86% in Beitou. A smaller MRT slope produces a much larger equivalent distance. The estimates cannot establish that Beitou buyers value space more.
+
+### Where our interpretation stops
+
+The district model finds different rooftop associations (joint p = 0.004). A stricter comparison of 937 sales within address and building-height groups was inconclusive (p = 0.429). The smaller comparison also gave weaker evidence of a size gradient. Local rankings are uncertain. Songshan’s MRT slope is too close to zero for a useful conversion.
+
+M5 also gives an age equivalent of six years newer at 30 ping. The age slope reverses when it can vary by building class. We therefore use MRT distance for the headline. Better data on actual extension size, condition and historical pedestrian routes would help separate the value of extra space from building quality and location.
+
+::: {.refs}
+**Sources and replication**
+
+[Lin & Lin (2014), Taiwan Economic Review 42(2), 215–271](https://econ.ntu.edu.tw/ter/new/data/new/TER42-2/TER422-2AbstractE.pdf) · [有數, floor-price comparisons](https://youshu.tw/articles/floor-level-and-price-difference/)
+
+[MOI actual-price records](https://plvr.land.moi.gov.tw/) · Taipei City [addresses](https://data.taipei/dataset/detail?id=b7c8e724-1e98-45ee-a0bd-f3840623ed97), [MRT entrances](https://data.taipei/dataset/detail?id=cfa4778c-62c1-497b-b704-756231de348b) and [waste stops](https://data.taipei/dataset/detail?id=6bb3304b-4f46-4bb0-8cd1-60c66dcd1cae) · [Team 14 code and tables](https://github.com/tinsangbeeping/pba-project-team14/tree/final-project-preparation/final_project)
+:::
+:::::

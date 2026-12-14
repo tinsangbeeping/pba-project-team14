@@ -1,0 +1,59 @@
+---
+format:
+  html:
+    theme: none
+    css: [style.css, showcase.css]
+    embed-resources: true
+pagetitle: "Space or access? | Team 14 showcase"
+execute:
+  echo: false
+  message: false
+  warning: false
+---
+
+```{r}
+source("visuals.R",local=TRUE,encoding="UTF-8")
+```
+
+:::::: {.board}
+::: {.kicker}
+NTHU   /   PBA   •   Team 14 [Taipei housing   /   2021–2026]{.folio}
+:::
+
+# A rooftop extension or 300 metres closer to the MRT?
+
+::: {.question}
+For a 30-ping top-floor walk-up, the two features have a similar association with price per ping.
+:::
+
+::::: {.columns14}
+:::: {.chartside}
+### How the equivalent distance changes with home size
+
+![](figures/distance.png){fig-alt="Two model estimates at 20, 30 and 40 ping with 95 percent intervals."}
+
+::: {.summary}
+**30 ping ≈ 99 m².** The two models give 345 m and 292 m. They disagree more for smaller and larger homes.
+:::
+::::
+
+:::: {.tableside}
+### Recorded 頂樓加蓋 • M5 estimates
+
+```{r}
+#| results: asis
+headline()
+```
+
+**How we calculate it**  
+The 4.94% premium and 1.41% per 100 m give 345 m when compared on the log-price scale.
+
+**Why location matters**  
+Similar premiums translate to 293 m in Zhongshan and 1,131 m in Beitou. MRT proximity has a weaker price association in Beitou.
+::::
+:::::
+
+::: {.foot}
+**55,975 sales · 27,455 addresses · 4,555 top-floor walk-ups.** MOI sales and Taipei City open data. Distances are straight lines. The records identify disclosures, not actual rooftop area. These comparisons cannot establish individual buyer preferences.
+:::
+::::::
