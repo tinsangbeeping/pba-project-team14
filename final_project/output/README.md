@@ -20,3 +20,13 @@ City features reflect current sources applied to historical sales. Weekdays, hou
 [Evening distance models](evening_model.csv) and [service profile check](service_check.csv) are results, not additional sales. Read [methods and limitations](../SERVICES.md) before using them.
 
 [Near-stop sensitivity](near_stop.csv) compares two distance cutoffs. See [interpretation](../SERVICES.md).
+
+## Floor numbers
+
+[Floor comparisons](floor_numbers.csv) are a separate exploratory analysis. Run python final_project/13_floors.py after step 10. The script uses screened sales with a parsed door and valid single floor from local ALL_city.csv. It does not require a truck location.
+
+For floors 4, 8 and 14, compare the target floor with its two neighbours. The primary no_top sample requires the upper neighbour below the roof. Each door, building class and height group must contain the target and at least one neighbour. all_three requires both neighbours. no_notes drops sales with any remarks. including_top permits the upper neighbour to be the top floor.
+
+Log price per ping is adjusted for group fixed effects, sale quarter, log area and a linear floor trend. pct is the percentage deviation from that trend. For the top comparison, fit the upper three floors in buildings of at least five storeys and estimate the top floor deviation from the trend inferred from lower floors. The extension check excludes recorded rooftop and other extension flags only. Restricting the sample can change which groups qualify. Groups with fewer than 20 qualifying door groups per model are omitted.
+
+Intervals use CR1 clustered by door, class and height group. They are nominal 95% intervals without multiple-testing adjustment. Recorded floors may differ from marketed labels. Differences cannot establish beliefs, motivations or causal effects.

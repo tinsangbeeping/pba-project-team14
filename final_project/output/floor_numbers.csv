@@ -1,0 +1,25 @@
+floor,sample,sales,door_groups,target_sales,pct,low95,high95
+4,including_top,8228,2300,3337,-0.587,-1.11,-0.062
+4,no_top,6659,1680,2625,-0.454,-1.03,0.125
+4,no_top_no_notes,1917,512,796,-0.072,-1.113,0.981
+4,no_top_all_three,4063,719,1343,-0.76,-1.435,-0.08
+4,no_top High-rise (11+ floors),3631,857,1400,-0.079,-0.912,0.76
+4,no_top Mid-rise with elevator,3011,818,1216,-0.824,-1.615,-0.026
+8,including_top,4698,1122,1868,0.106,-0.531,0.747
+8,no_top,4393,1033,1752,0.049,-0.593,0.695
+8,no_top_no_notes,1443,396,624,0.745,-0.497,2.002
+8,no_top_all_three,2908,488,1002,0.335,-0.356,1.03
+8,no_top High-rise (11+ floors),3927,909,1567,0.179,-0.495,0.859
+8,no_top Mid-rise with elevator,466,124,185,-1.126,-3.289,1.085
+14,including_top,1447,317,550,0.102,-0.909,1.124
+14,no_top,849,207,321,-0.521,-2.007,0.987
+14,no_top_no_notes,323,82,123,-1.444,-3.704,0.869
+14,no_top_all_three,578,106,185,-0.791,-2.336,0.777
+14,no_top High-rise (11+ floors),849,207,321,-0.521,-2.007,0.987
+top,upper_three,7435,1991,2988,1.448,0.106,2.809
+top,walkup_no_extension_flags,177,75,82,9.911,-4.315,26.253
+top,walkup_no_notes,89,38,39,3.77,-13.005,23.78
+top,walkup_all_three,127,32,42,8.478,-3.931,22.49
+top,High-rise (11+ floors),3529,772,1342,1.26,-0.597,3.151
+top,Mid-rise with elevator,2969,810,1208,1.32,-0.715,3.397
+top,Walk-up apartment,937,409,438,6.622,1.393,12.121

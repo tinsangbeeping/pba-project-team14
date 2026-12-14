@@ -12,3 +12,4 @@ output/city/*
 !output/service_check.csv
 !output/evening_model.csv
 !output/near_stop.csv
+!output/floor_numbers.csv
