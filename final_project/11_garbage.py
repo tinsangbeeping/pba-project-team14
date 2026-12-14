@@ -9,7 +9,7 @@ price_per_ping_10k_ntd floor_area_ping age_years relative_floor rooms bathrooms
 top_floor fourth_floor ground_floor parking_area_m2 special_note presale_or_split_note
 match_status waste_distance_m waste_points_300m evening_stops_300m
 nearest_arrival_min nearest_arrival_max dropoff_m dropoff_sites_1000m
-mrt_distance_m committee_address_hits nearby_plan_width_m""".split()
+mrt_distance_m committee_address_hits nearby_plan_width_m rooftop_note other_extension_note balcony_extension_note""".split()
 data = pd.read_csv(out/'ALL_city.csv', usecols=fields+['screened','door_key','x','y'])
 assert data.screened.dtype == bool and data.row_id.is_unique
 d = data.loc[data.screened].copy()

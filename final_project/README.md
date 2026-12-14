@@ -2,15 +2,11 @@
 
 **How do transaction prices reflect access to everyday services and potential extra living space, and do those associations vary across districts or home sizes?**
 
-Milestone 4 established a price gap between building types. The final project investigates two possible reasons buyers might value different homes. Report associations with price per ping. The data do not reveal individual priorities or prove why someone chose a home.
+**[Start with the unified M1–M5 analysis](UNIFIED.md)** and [comparison table](output/unified_models.csv). All five models use 55,975 sales at 27,455 doors. Structural and location controls account for most of the predictive improvement. MRT proximity shows the clearest regional pattern. Rooftop disclosures are informative for selected homes, while truck distance is sensitive to neighbourhood controls.
 
-1. **Everyday convenience.** Compare [evening truck access and MRT access](SERVICES.md). The walk-up truck association weakens substantially within smaller neighbourhoods. Private disposal is too sparsely measured to treat building management as a substitute.
-2. **Potential extra space.** [Walk-up top floors](output/rooftop.csv) show a 6.62% premium relative to the floor trend. Adding explicit rooftop-extension disclosures reduces that estimate by 2.55 percentage points. This is the strongest lead for the final report.
-3. **Where and for whom?** Compare [districts](output/roof_district.csv) and [apartment sizes](output/roof_size.csv). Neither comparison currently establishes a consistent gradient. Keep household affordability and space constraints as possible explanations to test.
+The [output guide](output/README.md) includes earlier focused analyses. Their samples and questions differ. The 937-sale matched walk-up analysis examines the floor trend within addresses. Use the unified models for comparing predictive contributions across features.
 
-Start with the [output guide](output/README.md). The service analysis uses 55,975 sales and the rooftop analysis uses a separate 937-sale sample. Do not rank the features by comparing coefficients across those samples.
-
-## Garbage access working data
+## Shared working data
 
 ```r
 sales <- read.csv(gzfile("final_project/output/garbage_sales.csv.gz"), encoding = "UTF-8")
@@ -18,13 +14,9 @@ stopifnot(nrow(sales) == 70168, sum(sales$common_sample) == 55975)
 model_data <- subset(sales, common_sample)
 ```
 
-## Service question
+## Run the analysis
 
-Within Taipei districts, how much does price per ping differ for otherwise similar homes 100 metres closer to an evening garbage truck stop? Does the association vary by district or access to a fixed drop-off site?
-
-Compare log price per ping with building type, area, age, relative floor, transaction quarter, district, management organization and MRT distance held constant. Compare a 100 m reduction in MRT distance on the same sample. Test district interactions jointly and check local distance ranges before interpreting contrasts. Use door groups for uncertainty and grouped validation. A shared door can cover multiple units. Cross-sectional prices alone cannot establish household preferences or causality.
-
-Primary measure is evening distance. The 300 m indicator has little variation. Use all-day truck distance as a sensitivity check and fixed-site distance as an alternative service measure. Management organization and committee matches do not confirm private disposal. Retain fourth and top floors for secondary comparisons. Defer heat, orientation, feng shui, actual road frontage and private services until measured. See [first regression and service evidence](SERVICES.md).
+Run python final_project/17_unified.py from the repository root with numpy, pandas and scipy. The optional grid check requires local step 10 data.
 
 ## Rebuild only if needed
 

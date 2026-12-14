@@ -1,5 +1,9 @@
 # Start here
 
+**[Unified results](../UNIFIED.md)** · [M1–M5 table](unified_models.csv) · [Prediction gains](unified_gains.csv) · [District MRT estimates](unified_mrt_district.csv)
+
+The current working CSV includes rooftop, balcony and other extension disclosure flags. Older downloads without those columns cannot reproduce step 17.
+
 Use **[garbage_sales.csv.gz](garbage_sales.csv.gz)** for analysis. It contains one compressed CSV. R reads it directly using the [project example](../README.md). For Excel, decompress once and import as UTF-8. Earlier Team14_Data, Team14_ALL and Team14_City exports overlap. Never stack them with this file.
 
 - 70,168 screened sales. One row per sale. No addresses, coordinates, original IDs or notes.

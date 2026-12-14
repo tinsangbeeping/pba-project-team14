@@ -23,3 +23,11 @@ output/city/*
 
 !output/roof_size.csv
 !output/roof_size_tests.csv
+
+!output/unified_models.csv
+!output/unified_gains.csv
+!output/unified_effects.csv
+!output/unified_tests.csv
+!output/unified_residuals.csv
+!output/unified_folds.csv
+!output/unified_mrt_district.csv
