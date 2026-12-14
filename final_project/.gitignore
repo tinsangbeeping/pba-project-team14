@@ -20,3 +20,6 @@ output/city/*
 !output/roof_district.csv
 !output/roof_trend.csv
 !output/roof_gap.csv
+
+!output/roof_size.csv
+!output/roof_size_tests.csv
