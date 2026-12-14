@@ -1,4 +1,7 @@
 # Final project: implicit valuation of residential convenience
+## Current data release
+See [city data and rebuild instructions](CITY.md), [district results](data/city/district.csv), [district by building type](data/city/district_type.csv) and [drop-off locations and hours](data/city/dropoff_sites.csv). Steps 08–10 supersede the pilot workflow below for the complete export.
+
 
 ## Research plan
 Preserve Milestone 4 as baseline. Primary question: does the price association of scheduled municipal waste accessibility differ by building services and location? Management organization (RULE) is a proxy, not evidence of managed waste. Actual managed disposal needs independent verification. No causal or individual preference claims.

@@ -1,3 +1,5 @@
+> Historical planning notes. See [city data](CITY.md) and [archive handoff](DATA_HANDOFF.md) for completed acquisition and coverage.
+
 # Research plan and investigation log — 2026-12-14
 
 ## 1. Team proposal (student and instructor discussion)

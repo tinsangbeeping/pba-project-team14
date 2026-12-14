@@ -1,0 +1,4 @@
+name,url,sha256
+org.csv,https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=b879cc87-7f42-4911-8093-d1f055ea9c45,a6e3883a772aa0caee72b754c495a28a98116e99e6c0404879f84818bb1ed245
+drop.dat,https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=0263f0ce-403a-45ed-a407-c69285b6cad2,501a2132e5dda48dc7cfb6fc1d4bbc791a31f4394337bd321d3f914ad3aa2719
+road.dat,https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=f8fc1725-b1df-4701-9bdf-c26939904b4e,a92d7b7225509489181606158d1d9cbe3b1a4c83b120ee12d577460109852d70
