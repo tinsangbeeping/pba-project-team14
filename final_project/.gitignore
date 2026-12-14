@@ -31,3 +31,6 @@ output/city/*
 !output/unified_residuals.csv
 !output/unified_folds.csv
 !output/unified_mrt_district.csv
+
+!output/equivalents.csv
+!output/equivalent_tests.csv
