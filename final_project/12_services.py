@@ -39,8 +39,15 @@ groups = sorted(d.building_type.unique())
 for g in groups:
     X[g]=-d.evening_distance_m*d.building_type.eq(g)/100
 rows=[]
-for scale in [0,500,250]:
+bands=[]
+for scale,cut in [(0,None),(500,None),(250,None),(250,25),(250,40)]:
     design = X.copy()
+    if cut:
+        design = design.drop(columns=groups)
+        for g in groups:
+            member=d.building_type.eq(g)
+            design[g]= (member & d.evening_distance_m.le(cut)).astype(float)
+            design[g+'_far']=(member & d.evening_distance_m.gt(75)).astype(float)
     outcome = np.log(d.price_per_ping_10k_ntd)
     absorbed=0
     if scale:
@@ -68,7 +75,17 @@ for scale in [0,500,250]:
             c[design.columns.get_loc(g)]=1
         estimate=c@beta
         margin=t.ppf(.975,G-1)*np.sqrt(c@V@c)
+        if cut:
+            if g in groups:
+                member=d.building_type.eq(g)
+                near=member & d.evening_distance_m.le(cut)
+                ref=member & d.evening_distance_m.between(cut+1,75)
+                shared=(near.groupby(cell).any() & ref.groupby(cell).any()).sum()
+                bands.append([g,cut,near.sum(),ref.sum(),shared,*np.expm1([estimate,estimate-margin,estimate+margin])*100])
+            continue
         rows.append([scale,g,n,G,*np.expm1([estimate,estimate-margin,estimate+margin])*100])
 r=pd.DataFrame(rows,columns=['grid_m','contrast_100m_closer','sales','door_groups','pct','lower95','upper95'])
 print(r.to_string(index=False))
 r.round(4).to_csv(out/'evening_model.csv',index=False)
+
+pd.DataFrame(bands,columns=['building_type','cut_m','near_sales','reference_sales','cells_with_both','pct','lower95','upper95']).round(4).to_csv(out/'near_stop.csv',index=False)

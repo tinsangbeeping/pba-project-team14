@@ -1,0 +1,7 @@
+building_type,cut_m,near_sales,reference_sales,cells_with_both,pct,lower95,upper95
+High-rise (11+ floors),25,2427,10836,260,0.4095,-1.0361,1.8763
+Mid-rise with elevator,25,1312,6241,273,-1.5511,-2.9256,-0.1571
+Walk-up apartment,25,1142,6571,393,0.2565,-1.0122,1.5415
+High-rise (11+ floors),40,5230,8033,383,-0.0128,-1.1925,1.1811
+Mid-rise with elevator,40,2743,4810,426,0.2843,-0.7521,1.3314
+Walk-up apartment,40,2765,4948,574,0.5271,-0.4472,1.511

@@ -18,3 +18,5 @@ City features reflect current sources applied to historical sales. Weekdays, hou
 ## First analysis
 
 [Evening distance models](evening_model.csv) and [service profile check](service_check.csv) are results, not additional sales. Read [methods and limitations](../SERVICES.md) before using them.
+
+[Near-stop sensitivity](near_stop.csv) compares two distance cutoffs. See [interpretation](../SERVICES.md).
