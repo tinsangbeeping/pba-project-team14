@@ -14,3 +14,7 @@ Price is in NT$10,000 per ping. Floor area includes parking where reported. Rela
 Distances are straight-line metres rounded to the nearest metre. waste_distance_m uses any truck stop. evening_distance_m uses stops with a scheduled arrival at or after 18:00 including after-midnight service codes. evening_stops_300m counts distinct stop locations. evening_available indicates at least one. dropoff_m uses fixed limited-hours sites. mrt_distance_m uses station entrances. Counts and flags use unrounded distances, so boundary rows may differ after rounding. Other numeric measures are rounded to three decimals.
 
 City features reflect current sources applied to historical sales. Weekdays, household use and walking routes are unknown. The 2026 releases are incomplete. Local rebuilds create additional intermediate files which are excluded from Git.
+
+## First analysis
+
+[Evening distance models](evening_model.csv) and [service profile check](service_check.csv) are results, not additional sales. Read [methods and limitations](../SERVICES.md) before using them.

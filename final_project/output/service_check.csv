@@ -1,0 +1,8 @@
+building_type,management_org,profile_service,doors,sales
+High-rise (11+ floors),有,self,13,31
+High-rise (11+ floors),有,shared,42,393
+High-rise (11+ floors),無,shared,4,60
+Mid-rise with elevator,有,self,23,56
+Mid-rise with elevator,有,shared,21,120
+Mid-rise with elevator,無,self,8,15
+Mid-rise with elevator,無,shared,1,1

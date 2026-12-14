@@ -8,3 +8,6 @@ output/city/*
 !output/city/sources.csv
 !output/garbage_by_district.csv
 !output/garbage_sales.csv.gz
+
+!output/service_check.csv
+!output/evening_model.csv
