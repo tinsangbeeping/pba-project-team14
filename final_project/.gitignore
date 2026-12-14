@@ -16,3 +16,7 @@ output/city/*
 
 !output/rooftop.csv
 !output/rooftop_bootstrap.csv
+
+!output/roof_district.csv
+!output/roof_trend.csv
+!output/roof_gap.csv
