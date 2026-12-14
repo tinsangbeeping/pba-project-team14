@@ -1,6 +1,6 @@
 # Taipei data handoff · 14 December 2026
 
-Start with output/residential_screened.csv. Keep the snapshot separate because sales can overlap. No regression was run. Identifying rows and the full registry stay out of Git. See data/audit for aggregate checks.
+For current analysis see output/README.md. This note documents intermediate files. Keep the snapshot separate because sales can overlap. No regression was run. Identifying rows and the full registry stay out of Git. See data/audit for aggregate checks.
 
 ## Rebuild from the repository root
 

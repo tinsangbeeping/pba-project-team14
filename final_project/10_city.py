@@ -11,7 +11,7 @@ from scipy.spatial import cKDTree
 base = Path('final_project')
 out = base/'output'
 raw = out/'raw'
-public = base/'data'/'city'
+public = out/'city'
 public.mkdir(exist_ok=True)
 resources = {
     'org.csv': 'b879cc87-7f42-4911-8093-d1f055ea9c45',

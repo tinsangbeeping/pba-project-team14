@@ -1,2 +1,0 @@
-# Normalized input templates
-Headers only until actual data acquisition. See DATA_SPECIFICATION.md. Use UTF-8 CSV, WGS84 lon/lat, ISO dates YYYY-MM-DD and local 24h times HH:MM. One schedule row per verified visit and weekday (1 Monday ... 7 Sunday); do not infer operating days. Use distinct physical stop IDs and stable verified building IDs. Unknown values blank/NA, not zero. Keep raw downloads, populated address/unit joins and sensitive evidence local; the repository is public. Before committing any populated input, review privacy and source licensing.

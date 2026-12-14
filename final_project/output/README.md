@@ -1,0 +1,16 @@
+# Start here
+
+Use **[garbage_sales.csv.gz](garbage_sales.csv.gz)** for analysis. It contains one compressed CSV. R reads it directly using the [project example](../README.md). For Excel, decompress once and import as UTF-8. Earlier Team14_Data, Team14_ALL and Team14_City exports overlap. Never stack them with this file.
+
+- 70,168 screened sales. One row per sale. No addresses, coordinates, original IDs or notes.
+- 69,148 located sales. Missing location means unknown access. The other 1,020 remain in the file.
+- 55,975 common_sample rows for the proposed adjusted comparisons. Check missingness before interpreting results.
+- [garbage_by_district.csv](garbage_by_district.csv) is a 12-row coverage check. Use located as denominator for evening and fixed-site counts. [city](city) contains supporting summaries, fixed-site hours and source hashes. Do not append summaries to sales.
+
+## Reading the fields
+
+Price is in NT$10,000 per ping. Floor area includes parking where reported. Relative floor is the unit floor divided by building height. door_group is a within-export grouping code for parsed doors. Committee hits count registration records at the door, not actual garbage services.
+
+Distances are straight-line metres rounded to the nearest metre. waste_distance_m uses any truck stop. evening_distance_m uses stops with a scheduled arrival at or after 18:00 including after-midnight service codes. evening_stops_300m counts distinct stop locations. evening_available indicates at least one. dropoff_m uses fixed limited-hours sites. mrt_distance_m uses station entrances. Counts and flags use unrounded distances, so boundary rows may differ after rounding. Other numeric measures are rounded to three decimals.
+
+City features reflect current sources applied to historical sales. Weekdays, household use and walking routes are unknown. The 2026 releases are incomplete. Local rebuilds create additional intermediate files which are excluded from Git.

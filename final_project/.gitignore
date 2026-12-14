@@ -1,1 +1,10 @@
-output/
+output/*
+!output/README.md
+!output/city/
+output/city/*
+!output/city/district.csv
+!output/city/district_type.csv
+!output/city/dropoff_sites.csv
+!output/city/sources.csv
+!output/garbage_by_district.csv
+!output/garbage_sales.csv.gz
