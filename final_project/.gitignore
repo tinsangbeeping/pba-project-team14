@@ -13,3 +13,6 @@ output/city/*
 !output/evening_model.csv
 !output/near_stop.csv
 !output/floor_numbers.csv
+
+!output/rooftop.csv
+!output/rooftop_bootstrap.csv
