@@ -1,5 +1,5 @@
 # What do Taipei homebuyers pay for?
-**[Final paper and station showcase](report/README.md)** · [Report PDF](report/report.pdf) · [Showcase PDF](report/showcase.pdf) · [R and Quarto](report/)
+[Research article](../README.md) · [RStudio inspection script](report/inspect.R) · **[Final paper and station showcase](report/README.md)** · [Report PDF](report/report.pdf) · [Showcase PDF](report/showcase.pdf) · [R and Quarto](report/)
 
 
 **How do transaction prices reflect access to everyday services and potential extra living space, and do those associations vary across districts or home sizes?**

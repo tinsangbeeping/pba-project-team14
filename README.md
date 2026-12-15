@@ -1,8 +1,45 @@
-# pba-project-team14
+# How much closer to the MRT is a rooftop extension worth?
 
-## Team members
-- 梁天生 111006270
-- 古志賢 111006247
-- 林長侑 113000213
-- 張寶珠 112006201
-- 葉冠陞 113070008
+**Taipei housing • NTHU ISS4066 • Team 14 • Four contributors**
+
+[Read the 10-page report](final_project/report/report.pdf) · [Open the one-page showcase](final_project/report/showcase.pdf) · [Explore the R and Quarto files](final_project/report/) · [Inspect the data](final_project/output/README.md)
+
+Imagine two similar top-floor walk-ups in Taipei. Both have 30 坪 of recorded floor area, roughly 99 square metres. One sale mentions a rooftop extension (頂樓加蓋). How much closer to an MRT entrance would the other apartment need to be for the two to have similar predicted prices per recorded 坪?
+
+**About 300 metres.** Our main model estimates 345 metres. Letting building types have their own price relationships brings that estimate down to 292 metres. The answer changes substantially with apartment size.
+
+![At 20, 30 and 40 ping, the main estimates fall from 793 to 345 to 28 metres. Alternative model estimates are shown in orange.](final_project/report/figures/distance.png)
+
+| Recorded area | Adjusted price difference | Equivalent MRT proximity | 95% interval |
+|---|---:|---:|---:|
+| 20 坪 | +11.71% | 793 m | 658 to 935 m |
+| 30 坪 | +4.94% | 345 m | 255 to 439 m |
+| 40 坪 | +0.39% | 28 m | −98 to 154 m |
+
+Each row is a model comparison for top-floor walk-ups. At 40 坪 the interval includes zero, so even the direction is uncertain. Distances are straight lines to entrances. A 345-metre improvement is only physically possible when the starting distance is at least that large.
+
+## Why size changes the story
+
+Extra usable space could matter more in a small apartment. There is also a measurement issue. If buyers pay for space missing from the recorded area, the price per recorded 坪 rises mechanically. We observe neither the actual extension area nor individual buyer preferences. The sale remarks alone cannot distinguish these explanations.
+
+We studied 55,975 Taipei sales at 27,455 addresses from 2021 Q1 through 2026 Q3, with incomplete coverage. Among 4,555 top-floor walk-up sales, 2,344 mentioned 頂樓加蓋. The comparison group may include undisclosed extensions. Differences in renovation, reporting and immediate surroundings may also affect prices.
+
+## How we checked the answer
+
+All [five models](final_project/UNIFIED.md) used the same sales. M3 already predicted prices nearly as well as M5. We use M5 because it lets the extension association vary with size and building type. At 30 坪, dividing the fitted log price difference by the log price change for moving 100 metres closer gives 100 × 0.048235 / 0.013972 ≈ 345 metres.
+
+Resampling whole addresses 999 times yielded a 95% interval of 257 to 434 metres. That agrees closely with the table. Changing model assumptions matters more, especially for small homes. District comparisons become unreliable where MRT proximity has little relationship with price. The age comparison even changes sign under alternative assumptions. Distance to a garbage stop alone cannot tell us whether residents personally meet the truck.
+
+**The clearest finding is the size pattern.** It survives the alternative model, though its magnitude changes. These comparisons describe sale prices and cannot tell a household how much to pay.
+
+## Reproduce the analysis
+
+Open `pba-project-team14.Rproj` in RStudio and run this in the Console from the project root.
+
+```r
+source("final_project/report/inspect.R", encoding = "UTF-8")
+```
+
+[Rendering and four-person rehearsal](final_project/report/README.md) · [Quarto source](final_project/report/report.qmd) · [42 estimates](final_project/report/figures/estimates_R.csv) · [Data preparation and sources](final_project/README.md)
+
+ChatGPT and Codex assisted with framing, source searches, data processing, modelling, interpretation, writing, graphics and presentation preparation. See the report for limitations and references.
