@@ -1,6 +1,6 @@
 from pathlib import Path
 # Reuse original normalization and registry matching for all archive rows.
-src=Path('final_project/08_build_data.py').read_text()
+src=Path('final_project/08_build_data.py').read_text(encoding='utf-8')
 exec(src.split("write(d,'historical_raw_normalized')")[0])
 h=d.copy()
 h['row_id']=h.archive.str.slice(9,15)+'-'+(h.groupby('archive').cumcount()+1).astype(str)

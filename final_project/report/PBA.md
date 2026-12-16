@@ -18,6 +18,27 @@ The [setup script](../setup.R) compares HEAD to the locally cached origin/main a
 
 The setup check uses temporary R objects. To work through the results in your Environment pane, run the analysis below. Python, reticulate, Rtools and a fresh download of the city data are unnecessary for this walkthrough.
 
+## Optional Python check in the RStudio Console
+
+From the same project root run
+
+```r
+source("final_project/setup_python.R", encoding = "UTF-8")
+```
+
+Use 64-bit CPython 3.11–3.13. The script creates a local Git-ignored `.venv-pba`, installs the [five analysis packages](../requirements.txt) with pip and checks dependencies. Internet access is needed for the first install. It runs Python directly, so you can skip reticulate and shell activation.
+
+**PYTHON PASS** means steps 17 and 18 ran in a temporary folder on the shared data. The check compares model scores and address folds to the saved benchmarks and all 42 premium, distance and interval rows to the R estimates. Missing optional raw CSVs only matter for rebuilding the data. The check leaves project results untouched. PDF export and poster tiling have separate dependencies.
+
+If Windows only finds a broken WindowsApps alias, install 64-bit Python 3.12 from [Python.org](https://www.python.org/downloads/windows/) and restart RStudio. To select a specific interpreter before creating the environment, use its actual path, for example
+
+```r
+Sys.setenv(PBA_PYTHON = file.path(Sys.getenv("LOCALAPPDATA"), "Programs/Python/Python312/python.exe"))
+source("final_project/setup_python.R", encoding = "UTF-8")
+```
+
+To repeat just the check offline in the Windows RStudio Terminal, run `.venv-pba\Scripts\python.exe -X utf8 final_project/check_python.py`.
+
 ## Start a working session
 
 In the R Console run this line from the project root.

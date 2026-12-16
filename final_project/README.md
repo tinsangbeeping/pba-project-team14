@@ -29,7 +29,9 @@ model_data <- subset(sales, common_sample)
 
 ## Regenerate the original Python benchmarks
 
-Run `python final_project/17_unified.py` from the repository root with numpy, pandas and scipy. The optional grid check requires local step 10 data.
+Run `source("final_project/setup_python.R", encoding = "UTF-8")` in the RStudio Console from the repository root to install dependencies in a local environment and test steps 17 and 18 on a temporary copy. See the [Windows setup and checks](report/PBA.md#optional-python-check-in-the-rstudio-console).
+
+Running the numbered scripts directly writes to the project output folder. Use the project environment and run 17 before 18 when intentionally updating benchmarks. The optional grid check requires local step 10 data.
 
 ## Rebuild only if needed
 
