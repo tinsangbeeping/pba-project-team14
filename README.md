@@ -4,7 +4,7 @@
 
 [A1 poster](final_project/poster/Team14_A1.pdf) · [Eight A4 sheets](final_project/poster/Team14_8xA4.pdf) · [A1 PowerPoint](final_project/poster/Team14_A1.pptx) · [Statistics walkthrough](final_project/report/WALKTHROUGH.md)
 
-[Six-panel poster](final_project/poster/Team14_Poster.pdf) · [Editable PowerPoint](final_project/poster/Team14_Poster.pptx) · [Print six A4 sheets](final_project/poster/Team14_A4.pdf) · [RStudio walkthrough](final_project/report/PBA.md)
+[RStudio walkthrough](final_project/report/PBA.md)
 
 [Read the 10-page report](final_project/report/report.pdf) · [Open the one-page showcase](final_project/report/showcase.pdf) · [Explore the R and Quarto files](final_project/report/) · [Inspect the data](final_project/output/README.md)
 

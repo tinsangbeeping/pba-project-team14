@@ -88,3 +88,32 @@ For otherwise comparable 30-ping walk-ups, a disclosure is associated with a 4.9
 [analysis.R](analysis.R) computes the 255–439 m Fieller interval using uncertainty in both coefficients and their covariance. [bootstrap.R](bootstrap.R) resamples addresses with replacement and refits M5 999 times. Lines 79–81 read those draws and take their 2.5th and 97.5th percentiles, 257–434 m. See [the R guide](PBA.md) for a full refresh. The alternative model gives 292 m. Changing assumptions and resampling observations address different sources of uncertainty.
 
 **Closing answer.** Both fitted models suggest a smaller disclosure premium for larger homes. At 40 ping the main interval includes zero, so its sign is uncertain. The records lack actual additional area, walking routes and individual choices. They cannot establish causal willingness to walk.
+
+## Why do the standard errors change? A second calculation
+
+In PBA 12, page 6 defines a standard error as the spread of an estimator across repeated samples. Pages 29–30 illustrate why independence matters when combining variances. Page 37 standardizes a difference from a null value by its estimated standard error. The regression calculation here extends these ideas to transactions grouped at addresses.
+
+Run these commands in order from the project root.
+
+```r
+source("final_project/report/pba.R", encoding="UTF-8")
+source("final_project/report/check_se.R", encoding="UTF-8")
+```
+
+| M5 term | Coefficient | Usual SE | Address-clustered SE |
+|---|---:|---:|---:|
+| roof | 0.048235 | 0.006130 | 0.006282 |
+| mrt | 0.013972 | 0.000212 | 0.000494 |
+| size:roof | −0.154170 | 0.011539 | 0.018737 |
+
+The OLS coefficient stays fixed. The usual covariance calculation assumes constant error variance and zero conditional covariance across sales. Clustering allows unequal variance and correlation within addresses. Among 27,455 address groups, 9,111 have multiple sales. This gives a reason to allow dependence, without proving its magnitude. The SE difference alone cannot separate unequal variances from within-address correlation.
+
+- **62–63**. X has 55,975 rows and 54 columns. The inverse of X′X maps predictor-weighted residuals to movements in the coefficients.
+- **64**. Multiply each row by its residual and sum by address. The result has 27,455 rows and 54 columns. For two contributions a and b, squaring their sum includes the cross term 2ab. This term can increase or decrease the estimate.
+- **65**. Multiply each group score by the inverse from line 63, then cross-multiply those rows to sum their outer products. Apply the CR1 correction G/(G−1) × (n−1)/(n−54), approximately 1.000984. This correction alone is tiny. The result V is 54 by 54.
+- **66–68**. The square roots of the diagonal give SEs. For a zero null value, the test statistic is the coefficient divided by its SE.
+- **69–73**. Use two tails for either sign. The normal and t approximations agree closely here. The lower and upper columns use normal critical values. The final comment states the null for the interaction.
+
+[check_se.R](check_se.R) checks each selected SE another way. It removes the linear contribution of the remaining predictors from the selected column, derives that coefficient’s sensitivity to each sale, then aggregates its residual contributions by address. The check stops if any SE differs from the matrix calculation by more than 1e-9. No extra package is required.
+
+For interpretation, observations at separate addresses may still share local shocks. Clustering by address leaves that dependence unresolved. See [the sandwich package documentation](https://sandwich.r-forge.r-project.org/reference/vcovCL.html) for clustered covariance estimators.
