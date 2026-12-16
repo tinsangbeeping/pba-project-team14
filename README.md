@@ -2,11 +2,7 @@
 
 **Taipei housing • NTHU ISS4066 • Team 14 • Four contributors**
 
-[A1 poster](final_project/poster/Team14_A1.pdf) · [Eight A4 sheets](final_project/poster/Team14_8xA4.pdf) · [A1 PowerPoint](final_project/poster/Team14_A1.pptx) · [Statistics walkthrough](final_project/report/WALKTHROUGH.md)
-
-[RStudio walkthrough](final_project/report/PBA.md)
-
-[Read the 10-page report](final_project/report/report.pdf) · [Open the one-page showcase](final_project/report/showcase.pdf) · [Explore the R and Quarto files](final_project/report/) · [Inspect the data](final_project/output/README.md)
+[Read the report](final_project/report/report.pdf) · [View the A1 poster](final_project/poster/Team14_A1.pdf) · [Print eight A4 sheets](final_project/poster/Team14_8xA4.pdf) · [Edit the poster](final_project/poster/Team14_A1.pptx)
 
 Imagine two similar top-floor walk-ups in Taipei. Both have 30 坪 of recorded floor area, roughly 99 square metres. One sale mentions a rooftop extension (頂樓加蓋). How much closer to an MRT entrance would the other apartment need to be for the two to have similar predicted prices per recorded 坪?
 
@@ -44,6 +40,6 @@ To refit all five models and check the disclosure medians in base R, open `pba-p
 source("final_project/report/pba.R", encoding = "UTF-8")
 ```
 
-[Rendering and four-person rehearsal](final_project/report/README.md) · [Quarto source](final_project/report/report.qmd) · [42 estimates](final_project/report/figures/estimates_R.csv) · [Data preparation and sources](final_project/README.md)
+[Run in RStudio](final_project/report/PBA.md) · [Match code to results](final_project/report/WALKTHROUGH.md) · [Rendering and four-person rehearsal](final_project/report/README.md) · [Quarto source](final_project/report/report.qmd) · [42 estimates](final_project/report/figures/estimates_R.csv) · [Data preparation and sources](final_project/README.md)
 
 ChatGPT and Codex assisted with framing, source searches, data processing, modelling, interpretation, writing, graphics and presentation preparation. See the report for limitations and references.

@@ -1,4 +1,4 @@
-# Start here
+# Working data and results
 
 **[Unified results](../UNIFIED.md)** · [M1–M5 table](unified_models.csv) · [Prediction gains](unified_gains.csv) · [District MRT estimates](unified_mrt_district.csv)
 
@@ -8,7 +8,7 @@ Use **[garbage_sales.csv.gz](garbage_sales.csv.gz)** for analysis. It contains o
 
 - 70,168 screened sales. One row per sale. No addresses, coordinates, original IDs or notes.
 - 69,148 located sales. Missing location means unknown access. The other 1,020 remain in the file.
-- 55,975 common_sample rows for the proposed adjusted comparisons. Check missingness before interpreting results.
+- 55,975 rows with `common_sample` set to TRUE for M1–M5. Check missingness before interpreting results.
 - [garbage_by_district.csv](garbage_by_district.csv) is a 12-row coverage check. Use located as denominator for evening and fixed-site counts. [city](city) contains supporting summaries, fixed-site hours and source hashes. Do not append summaries to sales.
 
 ## Reading the fields

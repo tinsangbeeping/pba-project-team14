@@ -1,15 +1,23 @@
-# What do Taipei homebuyers pay for?
+# Taipei housing analysis
 
-[Run M1–M5 in base R](report/PBA.md) · [Poster, printing and Q&A](poster/README.md)
+[Public article](../README.md) · [Report PDF](report/report.pdf) · [Poster and printing](poster/README.md) · [Digital showcase](report/showcase.pdf)
 
-[Research article](../README.md) · [RStudio inspection script](report/inspect.R) · **[Final paper and station showcase](report/README.md)** · [Report PDF](report/report.pdf) · [Showcase PDF](report/showcase.pdf) · [R and Quarto](report/)
+## Start in RStudio
 
+Open `pba-project-team14.Rproj` and run the following from the repository root.
 
-**How do transaction prices reflect access to everyday services and potential extra living space, and do those associations vary across districts or home sizes?**
+```r
+source("final_project/report/pba.R", encoding = "UTF-8")
+```
 
-**[Start with the unified M1–M5 analysis](UNIFIED.md)** and [comparison table](output/unified_models.csv). All five models use 55,975 sales at 27,455 doors. Structural and location controls account for most of the predictive improvement. MRT proximity shows the clearest regional pattern. Rooftop disclosures are informative for selected homes, while truck distance is sensitive to neighbourhood controls.
+This refits M1–M5 in base R using 55,975 sales at 27,455 addresses. The script reads the cleaned data and saved address partitions directly. See the [RStudio guide](report/PBA.md) for setup and the [walkthrough](report/WALKTHROUGH.md) to match the output to the paper and poster.
 
-The [output guide](output/README.md) includes earlier focused analyses. Their samples and questions differ. The 937-sale matched walk-up analysis examines the floor trend within addresses. Use the unified models for comparing predictive contributions across features.
+## Follow the evidence
+
+- [Working data and field definitions](output/README.md) explain how the sample was selected.
+- [Five-model comparison](UNIFIED.md) and [prediction errors](output/unified_models.csv) show what each block of variables adds.
+- [MRT equivalents](EQUIVALENTS.md) explain the distance calculation. The separate 937-sale study compares floors at matched addresses.
+- [Report sources and rendering](report/README.md) cover Quarto, PDF generation and rehearsal.
 
 ## Shared working data
 
@@ -19,9 +27,9 @@ stopifnot(nrow(sales) == 70168, sum(sales$common_sample) == 55975)
 model_data <- subset(sales, common_sample)
 ```
 
-## Run the analysis
+## Regenerate the original Python benchmarks
 
-Run python final_project/17_unified.py from the repository root with numpy, pandas and scipy. The optional grid check requires local step 10 data.
+Run `python final_project/17_unified.py` from the repository root with numpy, pandas and scipy. The optional grid check requires local step 10 data.
 
 ## Rebuild only if needed
 

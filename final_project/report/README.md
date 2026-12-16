@@ -1,9 +1,8 @@
-# Space or access? • Team 14
+# Team 14 report and showcase
 
-[Run M1–M5 in base R](../report/PBA.md) · [Poster, printing and Q&A](../poster/README.md)
+[Public article](../../README.md) · [Report PDF](report.pdf) · [Showcase PDF](showcase.pdf) · [A1 poster and printing](../poster/README.md)
 
-
-[Ten-page paper](report.pdf) · [One-page showcase](showcase.pdf) · [Main figure](figures/distance.png) · [R estimates](figures/estimates_R.csv)
+[Run M1–M5](PBA.md) · [Trace results to the poster](WALKTHROUGH.md) · [Report source](report.qmd) · [Showcase source](showcase.qmd) · [R estimates](figures/estimates_R.csv)
 
 Use the landscape showcase on a laptop or large display. Open the paper for follow-up questions. The showcase is designed for 16:9 displays. The suggested timing below is flexible.
 
@@ -46,9 +45,9 @@ Run the two-minute pitch once. Then rotate each person to the next slot and have
 - **Why not rank districts?** Local comparisons become unstable near a zero MRT slope. The 937-sale matched-address check also gives weaker evidence for district differences.
 - **Where is garbage collection?** Evening and fixed-site distances are controls. The earlier walk-up association weakens within small neighbourhoods. See [the broader analysis](../UNIFIED.md).
 
-## Inspect in RStudio
+## Refresh the figures in RStudio
 
-Open the repository .Rproj file. Run the following in the Console at the project root.
+For a fresh five-model fit, start with [pba.R](PBA.md). To inspect the 42 scenarios and regenerate the report figures, run the following from the project root in a separate R session.
 
 ```r
 source("final_project/report/inspect.R", encoding = "UTF-8")
@@ -58,7 +57,7 @@ View(models)
 
 The script opens the 42 estimates and refreshes the figures. Open [report.qmd](report.qmd) and click Render to read the HTML. For a full bootstrap refresh, run `Rscript bootstrap.R` in the Terminal from this report folder before rendering. It resamples addresses with seed 1407. Otherwise [checks.R](checks.R) reads the [saved draws](figures/door_draws.csv).
 
-## Rebuild
+## Rebuild the PDFs
 
 From this folder in a complete checkout, with R, knitr, rmarkdown and Quarto installed, run
 
@@ -68,6 +67,6 @@ quarto render showcase.qmd
 python print.py
 ```
 
-The last command is optional for PDF export and uses WeasyPrint 70 with fonts covering Traditional Chinese. The first two commands generate self-contained HTML and refresh the plots and result tables. The render was tested with R 4.5.0 and Quarto 1.8.27. No downloads or raw addresses are required to render.
+Run both Quarto commands first. They refresh the plots and result tables and create two local HTML files. Git ignores these intermediate files. The last command reads them and writes the tracked PDFs using WeasyPrint 70 and fonts covering Traditional Chinese. The render was tested with R 4.5.0 and Quarto 1.8.27. No downloads or raw addresses are required to render.
 
 [analysis.R](analysis.R) reads the tracked working CSV, reproduces the 42 scenarios from step 18, checks the estimates and Fieller endpoints against equivalents.csv and checks the pooled RMSEs against saved folds. [visuals.R](visuals.R) creates the plots and tables. The all-model prediction table uses the saved step 17 results. The matched sample and validation folds come from earlier Python steps. See [the project guide](../README.md) for regeneration. The report text describes this data release. Review the text if updating data or model definitions.

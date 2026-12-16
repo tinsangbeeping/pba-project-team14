@@ -35,3 +35,7 @@ output/city/*
 !output/equivalents.csv
 !output/equivalent_tests.csv
 !output/door_folds.txt
+
+# Quarto intermediates used locally by report/print.py
+/report/report.html
+/report/showcase.html
