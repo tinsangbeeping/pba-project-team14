@@ -50,6 +50,8 @@ def aggregate(z,g=groups):
 # Randomly partition unique doors. All models use exactly the same test rows.
 rng=np.random.default_rng(14)
 splits=[(rng.permutation(G)%5)[groups] for _ in range(5)]
+# One row per address in first-appearance order, one digit per repetition.
+(out/'door_folds.txt').write_text(''.join(''.join(str(int(s[i])+1) for s in splits)+'\n' for i in np.flatnonzero(~d.door_group.duplicated())),encoding='ascii')
 pred={}; scores=[]; residuals=[]; folds=[]
 for label,cols in models.items():
     x=X[cols].values

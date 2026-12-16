@@ -1,5 +1,8 @@
 # Space or access? • Team 14
 
+[Run M1–M5 in base R](../report/PBA.md) · [Poster, printing and Q&A](../poster/README.md)
+
+
 [Ten-page paper](report.pdf) · [One-page showcase](showcase.pdf) · [Main figure](figures/distance.png) · [R estimates](figures/estimates_R.csv)
 
 Use the landscape showcase on a laptop or large display. Open the paper for follow-up questions. The showcase is designed for 16:9 displays. The suggested timing below is flexible.

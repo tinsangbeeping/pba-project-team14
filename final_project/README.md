@@ -1,4 +1,7 @@
 # What do Taipei homebuyers pay for?
+
+[Run M1–M5 in base R](report/PBA.md) · [Poster, printing and Q&A](poster/README.md)
+
 [Research article](../README.md) · [RStudio inspection script](report/inspect.R) · **[Final paper and station showcase](report/README.md)** · [Report PDF](report/report.pdf) · [Showcase PDF](report/showcase.pdf) · [R and Quarto](report/)
 
 

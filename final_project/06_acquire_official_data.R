@@ -20,9 +20,12 @@ for(i in seq_len(nrow(resources))){
   stopifnot(result==0,file.info(tmp)$size>0)
   header <- readBin(tmp,"raw",n=min(512,file.info(tmp)$size))
   if(any(header==as.raw(0))) stop("Binary or UTF-16 content; inspect manually")
-  txt <- rawToChar(header)
-  if(grepl("^\\s*(<!DOCTYPE|<html|\\{|\\[)",txt,ignore.case=TRUE,perl=TRUE)) stop("Unexpected HTML or JSON response")
-  if(!grepl(",",txt,fixed=TRUE)) stop("CSV header not recognized")
+  # Inspect only ASCII delimiters. Big5 and partial UTF-8 sequences are valid here.
+  if(length(header)>=3 && identical(header[1:3],as.raw(c(239,187,191)))) header <- header[-(1:3)]
+  first <- header[seq_len(match(as.raw(10),header,nomatch=length(header)+1L)-1L)]
+  lead <- first[!first %in% as.raw(c(9,13,32))]
+  if(!length(lead) || lead[1] %in% charToRaw("<[{")) stop("Unexpected HTML or JSON response")
+  if(!any(first==as.raw(44))) stop("CSV header not recognized")
   if(!file.copy(tmp,p,overwrite=TRUE)) stop("Could not write final file")
   resources$status[i] <- "downloaded: inspect schema"
   resources$bytes[i] <- file.info(p)$size

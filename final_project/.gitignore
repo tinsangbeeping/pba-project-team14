@@ -34,3 +34,4 @@ output/city/*
 
 !output/equivalents.csv
 !output/equivalent_tests.csv
+!output/door_folds.txt
