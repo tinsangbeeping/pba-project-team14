@@ -1,4 +1,8 @@
-# Space or MRT access?
+# The Value of Space and Accessibility in Taipei’s Housing Market
+
+*Evidence from Rooftop Extensions and MRT Proximity*
+
+How do Taipei housing prices reflect the value of extra space relative to MRT access? We compare sales of top-floor walk-ups with and without a recorded rooftop extension, then express the adjusted price difference in metres of MRT proximity. At 30 ping, the main model gives 345 metres and a more flexible model gives 292 metres.
 
 ## A1 landscape • eight sheets
 
@@ -14,7 +18,7 @@ The PowerPoint has editable titles, text and tables. The two plots are embedded 
 
 ## Four unassigned speaking parts
 
-1. **A, question (01 and 04).** What price difference do we see when a top-floor sale mentions a rooftop extension? A fixed amount of extra space could matter more in a smaller apartment. The records do not give us its size.
+1. **A, question (01 and 04).** Consider two comparable 30-ping walk-ups in Taipei. One sale mentions a rooftop extension. How much closer to the MRT would the other home need to be for their predicted prices per ping to match? We also ask whether the answer changes with recorded area.
 2. **B, data and models (05 and 06).** Each row is a transaction. Explain the filters from 70,168 to 55,975 and the two groups among 4,555 top-floor walk-ups. Compare the 30–35 ping medians before adjustment.
 3. **C, findings (02 and 03).** At 30 ping M5 gives +4.94%. The same fitted log-price change corresponds to 345 m of straight-line MRT proximity. The alternative gives 292 m. The 40-ping M5 interval crosses zero.
 4. **D, checks (07 and 08).** M3 predicts almost as well. M5 lets the disclosure premium vary by area. Resampling addresses gives 257–434 m for the middle scenario. Invite questions about the assumptions.
