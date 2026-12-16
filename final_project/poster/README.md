@@ -1,5 +1,15 @@
 # Space or MRT access?
 
+## A1 landscape • eight sheets
+
+[Full A1 PDF](Team14_A1.pdf) · [A1 PowerPoint](Team14_A1.pptx) · [Eight A4 sheets](Team14_8xA4.pdf) · [Explain the R code](../report/WALKTHROUGH.md)
+
+For a print shop, use the 841 × 594 mm PDF. For an ordinary printer, use the eight-page PDF, portrait A4, actual size, single-sided, one page per sheet. Arrange 01–04 above 05–08. The assembled sheets measure 840 × 594 mm. Only white margins lose the extra 1 mm. For a revised A1 PDF, run `python tile_a1.py` in this folder with PyMuPDF.
+
+A can open with the question and hypothetical example (01, 04). B can explain the data and models (05, 06). C can compare the figure and estimates (02, 03). D can explain the test and uncertainty (07, 08).
+
+## Original six-sheet layout
+
 [Full poster](Team14_Poster.pdf) · [Editable PowerPoint](Team14_Poster.pptx) · [Six A4 sheets](Team14_A4.pdf) · [R analysis](../report/pba.R) · [Paper](../report/report.pdf)
 
 Print the six-page PDF on A4 portrait at actual size, one-sided, one page per sheet. Disable headers, footers and booklet mode. Place 01, 02 and 03 across the top, then 04, 05 and 06 below. Align the paper edges without overlap. The full layout is 630 × 594 mm. The six-sheet format is a team choice.

@@ -1,0 +1,90 @@
+# How to defend the analysis in RStudio
+
+Open [pba.R](pba.R) beside the [A1 poster](../poster/Team14_A1.pdf). Run the numbered sections in order, or run the whole file once and use the checks below in the Console. Work from the repository root.
+
+```r
+source("final_project/report/pba.R", encoding = "UTF-8")
+```
+
+## Lines 3–10 • What is an observation?
+
+The script locates the output directory, defines a CSV reader, reads the compressed data and keeps the common sample. The helper on line 5 runs later, on line 59. Each row is one transaction. The model uses all three building types. The 4,555 top-floor walk-ups form a descriptive subset.
+
+```r
+c(screened=nrow(sales), complete=nrow(d), addresses=G)
+sum(table(group)>1)
+```
+
+The counts are 70,168, 55,975 and 27,455. There are 9,111 address groups with multiple sales. The match call numbers addresses in order of first appearance. The stopifnot checks catch changes in data coverage. They cannot establish that the sample represents every home in Taipei.
+
+## Lines 12–25 • What can we see before adjustment?
+
+The filter selects top-floor walk-ups. The cut function puts exactly 30 ping into [30,35). The factor gives a label to the recorded mention. The table function counts sales. The tapply call computes a median for each cell. Interactive R draws both series with matching size bands.
+
+```r
+counts[4, ]
+medians[4, ]
+100*(medians[4,2]/medians[4,1]-1)
+```
+
+There are 548 sales without mention and 591 with mention. Their medians are 51.29 and 55.169 in NT$10,000 per ping. The 7.56% raw difference compares two medians over a range. The 4.94% regression result compares fitted geometric prices at exactly 30 ping, conditional on controls. Subtracting the two does not measure confounding.
+
+## Lines 27–38 • Why center area at 30?
+
+The walk-up category is the reference. One unit of mrt means 100 m closer because the script divides distance by −100. From 800 m to 700 m, the regressor changes from −8 to −7. The roof flag means the exact phrase was reported. A zero can include undisclosed extensions.
+
+The lm function minimizes squared log-price residuals. Each update keeps the earlier terms and adds a block. Model 2 includes district and quarter indicators. Model 3 introduces service measures. Model 4 distinguishes top-floor status from recorded extensions. The colon in size:roof adds the product of the two variables. M5 shares the size interaction across classes and uses one MRT slope. Top-floor and roof are separate terms. M5 does not estimate an extra top-by-roof interaction.
+
+```r
+formula(M5)
+sapply(fits,nobs)
+coef(M5)[c("roof","size:roof","mrt")]
+```
+
+For walk-ups the fitted log gap is 0.048235 − 0.154170 × log(area/30). At 30 ping the second term vanishes. A 10% increase in size changes the log gap by −0.154170 × log(1.1), about −0.0147. The interaction is not a 15.4 percentage-point drop per ping.
+
+## Lines 40–60 • Can we predict prices for held-out addresses?
+
+The file supplies five fold assignments per address. Each of the five repetitions has five test folds. Every sale is held out once per repetition. All models share the partitions. This evaluates new addresses in the observed period. It does not test future years.
+
+The model matrix contains the intercept, numeric columns, category indicators and products. Line 50 solves the ordinary least squares normal equations on training rows. Line 52 averages exponentiated training residuals. This smearing factor helps convert predicted log prices to the original scale because exponentiating an average log price generally differs from averaging prices.
+
+```r
+models
+100*(1-models["M5","RMSE"]/models["M1","RMSE"])
+models["M3","RMSE"]-models["M5","RMSE"]
+```
+
+Adjusted R² summarizes in-sample log-price fit. MAE averages absolute errors. RMSE gives large misses more weight. Held-out RMSE falls by 32.5% from M1 to M5, but only about 0.061 NT$10,000 per ping from M3 to M5. We use M5 to study size differences. Lines 59–60 compare the new scores with a benchmark after the fits.
+
+## Lines 62–73 • What exactly do we test?
+
+Transactions at a shared address may share omitted building characteristics. Lines 62–65 sum residual-weighted predictor rows within each address before forming the covariance matrix. CR1 uses a finite-sample correction. This changes uncertainty estimates and leaves the fitted coefficients unchanged. Different addresses may still be correlated within a neighbourhood.
+
+```r
+i <- inference["size:roof", ]
+i
+i$estimate/i$cluster_SE
+2*pt(-abs(i$z),df=G-1)
+i$estimate + c(-1,1)*qnorm(.975)*i$cluster_SE
+100*expm1(inference["roof",c("lower","upper")])
+```
+
+The two-sided null is zero interaction. The estimate is −0.15417, clustered SE 0.01874, statistic −8.23 and p < 0.001. Under the null and model assumptions, a statistic at least this extreme would be unusual. The p-value is not the probability that the null is true.
+
+The z column holds the standardized statistic. The script compares it with both a standard normal and a t distribution with 27,454 degrees of freedom. The displayed bounds use the normal approximation. The interaction interval is −0.1909 to −0.1174. The transformed 30-ping premium interval is about 3.66% to 6.24%. Use inference for clustered uncertainty. Ordinary summary(M5) uses different standard errors.
+
+## Lines 74–82 • What does 345 metres mean?
+
+```r
+headline
+100*expm1(b["roof"])
+100*b["roof"]/b["mrt"]
+quantile(draws$metres,c(.025,.975))
+```
+
+For otherwise comparable 30-ping walk-ups, a disclosure is associated with a 4.94% higher fitted price per recorded ping. A 100 m improvement in straight-line proximity has a fitted log difference of 0.013972. Equate the two log differences to get 345 m. Ratios of rounded percentage effects give a different answer.
+
+[analysis.R](analysis.R) computes the 255–439 m Fieller interval using uncertainty in both coefficients and their covariance. [bootstrap.R](bootstrap.R) resamples addresses with replacement and refits M5 999 times. Lines 79–81 read those draws and take their 2.5th and 97.5th percentiles, 257–434 m. See [the R guide](PBA.md) for a full refresh. The alternative model gives 292 m. Changing assumptions and resampling observations address different sources of uncertainty.
+
+**Closing answer.** Both fitted models suggest a smaller disclosure premium for larger homes. At 40 ping the main interval includes zero, so its sign is uncertain. The records lack actual additional area, walking routes and individual choices. They cannot establish causal willingness to walk.
