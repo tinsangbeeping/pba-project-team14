@@ -1,5 +1,5 @@
 # Milestone 4 supporting audit and held-out prediction check.
-# Run from repository root after Rscript script/1_prepare_data.R.
+# Run from repository root after Rscript milestone/1_prepare_data.R.
 s <- read.csv("data/processed/taipei_residential_sales.csv", fileEncoding="UTF-8")
 d <- subset(s, year == 2026 & building_group %in% c("Walk-up apartment","High-rise (11+ floors)") &
  is.finite(price_per_ping_10k_ntd) & price_per_ping_10k_ntd > 0 &

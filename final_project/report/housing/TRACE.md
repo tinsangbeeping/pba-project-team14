@@ -17,7 +17,7 @@ Pages 1–16 reproduce the imported report, including its title, subtitle, origi
 | Imported page → merged page | What changed or stayed | Computation and evidence |
 |---|---|---|
 | 1–2 → 1–2 | Original title and contents | The supplemental summary on p. 17 draws on pp. 8–10. |
-| 3–5 → 3–5 | Motivation and sample | [Milestone 4](../../../script/archive/milestone4_submission_2page.pdf), [sample construction](../../11_garbage.py), [sample check](sample.py), [working data](../../output/garbage_sales.csv.gz) |
+| 3–5 → 3–5 | Motivation and sample | [Milestone 4](../../../milestone/archive/milestone4_submission_2page.pdf), [sample construction](../../11_garbage.py), [sample check](sample.py), [working data](../../output/garbage_sales.csv.gz) |
 | 6–8 → 6–8 | M1–M5 and high-rise gap | [pba.R](../pba.R), [17_unified.py](../../17_unified.py), [high_vs_walkup in M1 and M2](../../output/unified_effects.csv), [model metrics](../../output/unified_models.csv) |
 | 9 → 9 | Reordered baseline and 1.12% gain | [compare.py](compare.py), [folds](../../output/door_folds.txt), [models](models.csv), [paired gains](gains.csv), [joint tests](tests.csv). Divide the Conventional → M5 gain by conventional RMSE. |
 | 9 → 17 | New Table 7A with four omission intervals | [17_unified.py](../../17_unified.py) and [unified_gains.csv](../../output/unified_gains.csv). Use omit_transport, omit_waste, omit_extensions and omit_management versus M5. Multiply by 10,000 before rounding. |

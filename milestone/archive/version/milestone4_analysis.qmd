@@ -60,7 +60,7 @@ if (length(missing_packages) > 0) {
 }
 
 sales <- read.csv(
-  file.path(if (file.exists("pba-project-team14.Rproj")) "." else "../..", "data/processed/taipei_residential_sales.csv"),
+  file.path(if (file.exists("pba-project-team14.Rproj")) "." else "../../..", "data/processed/taipei_residential_sales.csv"),
   fileEncoding = "UTF-8",
   stringsAsFactors = FALSE
 )

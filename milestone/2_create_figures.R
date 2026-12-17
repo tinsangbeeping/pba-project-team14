@@ -4,7 +4,7 @@ if (!requireNamespace("ggplot2", quietly = TRUE)) {
 
 library(ggplot2)
 
-figure_dir <- "script/archive/figures"
+figure_dir <- "milestone/archive/figures"
 dir.create(figure_dir, recursive = TRUE, showWarnings = FALSE)
 
 d <- read.csv(

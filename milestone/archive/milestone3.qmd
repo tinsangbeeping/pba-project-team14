@@ -22,8 +22,8 @@ local({
   root <- if (file.exists("pba-project-team14.Rproj")) "." else "../.."
   old <- setwd(root)
   on.exit(setwd(old))
-  source("script/1_prepare_data.R", local = TRUE, encoding = "UTF-8")
-  source("script/2_create_figures.R", local = TRUE, encoding = "UTF-8")
+  source("milestone/1_prepare_data.R", local = TRUE, encoding = "UTF-8")
+  source("milestone/2_create_figures.R", local = TRUE, encoding = "UTF-8")
 })
 ```
 

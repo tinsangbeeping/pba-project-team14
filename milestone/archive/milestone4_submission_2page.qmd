@@ -17,7 +17,7 @@ execute:
 **Research question.** How does the high-rise versus walk-up price-per-ping gap change after adjusting for district and floor area?
 
 ```{r}
-# Run from the repository root after script/1_prepare_data.R.
+# Run from the repository root after milestone/1_prepare_data.R.
 sales <- read.csv(file.path(if (file.exists("pba-project-team14.Rproj")) "." else "../..", "data/processed/taipei_residential_sales.csv"),
                   fileEncoding = "UTF-8", stringsAsFactors = FALSE)
 d <- subset(sales, year == 2026 &
@@ -138,4 +138,4 @@ knitr::kable(data.frame(Sample=names(subs),N=vapply(subs,nrow,integer(1)),`Model
 
 The positive gap persists, but its magnitude is sensitive to registered building use and parking treatment. The audit found `r sum(d$UPNOTE=="是",na.rm=TRUE)` parking-inclusive unit prices (`r sum(d$UPNOTE=="是" & d$building_group=="High-rise (11+ floors)",na.rm=TRUE)` high-rise) and `r sum(duplicated(d))` exact duplicate rows, with `r sum(duplicated(d[c("DISTRICT","LOCATION","SDATE","TPRICE","FAREA")]))` duplicate district/address/date/price/area keys. These checks do not establish causal effects or market-wide representativeness.
 
-Source: [Taipei City Actual Price Weekly Data](https://data.gov.taipei/dataset/detail?id=a9a97996-3a55-46c8-9076-e5ebdefad6dc). Reproduction: `Rscript script/1_prepare_data.R`, then render this QMD from the repository root.
+Source: [Taipei City Actual Price Weekly Data](https://data.gov.taipei/dataset/detail?id=a9a97996-3a55-46c8-9076-e5ebdefad6dc). Reproduction: `Rscript milestone/1_prepare_data.R`, then render this QMD from the repository root.

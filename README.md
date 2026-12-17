@@ -52,6 +52,6 @@ A secondary illustration on page 14 puts a 30-ping walk-up’s rooftop disclosur
 
 ## Earlier work and shared data
 
-- [Milestones 2–4](script/archive/README.md) contains the earlier reports, editable sources, figures and an exploratory regression archive. The three [milestone scripts](script/) run from the repository root.
+- [Milestones 2–4](milestone/archive/README.md) contains the earlier reports, editable sources, figures and an exploratory regression archive. The three [milestone scripts](milestone/) run from the repository root.
 - [Weekly snapshot and codebook](data/) stay at the root because [step 08](final_project/08_build_data.py) checks the processed snapshot. The [22 historical archives](PBA_2021-2026_data.zip) supply the final analysis.
 - [Final project](final_project/) contains its own analysis, outputs, report figures and presentation materials.
