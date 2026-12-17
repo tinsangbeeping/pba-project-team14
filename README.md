@@ -1,4 +1,4 @@
-# Beyond Location: Taipei Housing Prices
+# The Value of Space and Accessibility in Taipei’s Housing Market
 
 *Do everyday services and additional space help explain prices?*
 
