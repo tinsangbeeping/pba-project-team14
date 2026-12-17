@@ -21,3 +21,16 @@ Install Pandoc, Python with WeasyPrint, Latin Modern Roman and fonts with Tradit
     python final_project/report/housing/render_merged.py
 
 The PDF uses the stored figures and fixed table values. Reconcile these with the CSVs after changing the analysis. The paired bootstrap for prediction errors uses 2,000 draws of saved losses. The separate MRT illustration uses 999 address-level refits.
+
+## Print the final poster
+
+[Full A1 PDF](Team14_Poster_A1.pdf) · [Editable HTML](Team14_Poster_A1.html)
+
+Use A4 landscape, single-sided, actual size (100%) and one PDF page per sheet. Assemble two columns and four rows, numbered left to right from the top.
+
+- [Trim version](Team14_A4_8_Trim.pdf) suits ordinary printers. Trim to the corner marks. The assembled version is 91% of A1 in each dimension.
+- [Borderless version](Team14_A4_8_Borderless.pdf) requires edge-to-edge printing. Disable automatic enlargement. The assembled sheets span 594 × 840 mm, cropping half a millimetre from each outer horizontal edge of A1.
+
+Run `python final_project/report/housing/build_poster.py` with WeasyPrint to regenerate the HTML and A1 PDF, then `python final_project/report/housing/tile_poster.py` with PyMuPDF to regenerate both print sets. The charts read the archived contrasts. Check text and table values manually if the analysis changes.
+
+The [15-page](drafts/15-page/report.pdf) and [16-page](drafts/16-page/Taipei_Housing_Report.pdf) reports are archived drafts. Use [Team14_Merged.pdf](Team14_Merged.pdf) for the final report.

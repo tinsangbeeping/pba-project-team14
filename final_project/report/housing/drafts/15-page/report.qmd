@@ -1,0 +1,400 @@
+---
+format:
+  html:
+    theme: none
+    css: report.css
+    embed-resources: true
+    page-layout: full
+pagetitle: "Beyond Building Type | Taipei Housing Prices | Team 14"
+---
+
+<p class="meta">NATIONAL TSING HUA UNIVERSITY · ISS4066<br>Programming for Business Analytics · Team 14 · December 17, 2026</p>
+
+<div class="cover">Beyond Building Type<br>What Explains Housing Price Differences in Taipei?</div>
+
+## Abstract
+
+Do everyday services and extension disclosures improve estimates of what homes sell for once we know their size, age, location and MRT access? We study 55,975 Taipei sales at 27,455 addresses. Adjusting for physical characteristics, district and sale quarter reduces the estimated high-rise price gap relative to walk-ups from 44.65% to 9.65%.
+
+Adding waste access, management and extension records to a conventional model reduces prediction error at unseen addresses by **1.12%**. The largest change in interpretation comes from comparing neighbours. For walk-ups, a negative association with proximity to evening garbage stops disappears within small geographic cells. For high-rises, a smaller negative association remains. The records reveal price patterns but cannot tell us which features buyers consciously considered.
+
+## Contents
+
+<nav><a href="#intro">1   Introduction</a><a href="#lit">2   Literature and expectations</a><a href="#data">3   Data and sample selection</a><a href="#method">4   Models and validation</a><a href="#results">5   Results · Building price gaps</a><a href="#gain">5.3   Predictive contribution of services and extensions</a><a href="#grid">5.5   Neighbourhood comparisons</a><a href="#management">5.6   Management and public collection</a><a href="#diagnostics">5.7   Model performance</a><a href="#illustration">5.8   An illustration in metres</a><a href="#conclusion">6   Conclusion</a><a href="#sources">7   References and reproducibility</a><a href="#appendix">A   Checking the distance illustration</a></nav>
+
+# 1  Introduction {#intro .newpage}
+
+Two apartments in the same Taipei district can be equally close to an MRT entrance yet offer different daily routines. In one building a resident might have to meet a garbage truck after work. In another a shared collection room might make the truck’s schedule irrelevant. A listing gives us floor area and building age more readily than it tells us how either household handles its rubbish.
+
+**How much do everyday services and recorded extensions add to what we can learn about Taipei prices from conventional housing characteristics?**
+
+Our first comparison follows the question raised in Milestone 4. How much of the high-rise price gap remains when we compare homes of similar size in the same district? We expand the analysis to include age, relative floor and transaction quarter, then establish a baseline that also includes transit access and top-floor position.
+
+We use “overlooked” to mean absent from this baseline. We next test whether adding service measures and extension remarks improves predictions for addresses the model has never seen. Finally, we ask whether the service associations persist among nearby homes and whether they differ by building type or management status.
+
+# 2  Literature and expectations {#lit}
+
+Rosen (1974) describes homes as bundles of characteristics. A high-rise and a walk-up may differ simultaneously in age, location and facilities. We therefore expect the initial price gap to narrow after adjustment. The remaining gap can still include differences in renovation quality, views or building condition.
+
+Lin and Lin (2014) examine how distance to schools relates to Taipei housing prices. We extend the local comparison to two services with different implications for residents. A nearby MRT entrance may shorten a commute. A nearby collection stop may shorten a walk with heavy bags while also bringing noise and traffic. These possibilities leave the expected sign for waste access open.
+
+If management provides shared disposal, proximity to public collection may matter less. We test this possibility using management registration as an imperfect proxy. We also expect a given amount of extra space to matter more in a smaller apartment. The transaction remarks let us examine how the association varies with recorded size.
+
+# 3  Data description and construction {#data .newpage}
+
+## 3.1 &nbsp; Data sources
+
+### 3.1.1 &nbsp; Residential transactions
+
+The Ministry of the Interior’s actual-price registrations provide the transaction date, sale price per square metre, transferred area, floor, building class, completion date and remarks. We combined Taipei sale records from 22 archives. Each observation is a transaction. Separate sales at one address can represent different apartments or repeated sales of the same unit.
+
+The transaction date determines the calendar quarter. The estimation data span 2021 Q1 through 2026 Q3. The last archive labelled Q4 carries an internal Q3 marker, and 2026 coverage is incomplete. We therefore avoid treating releases as a balanced series of quarterly observations.
+
+### 3.1.2 &nbsp; Address and municipal records
+
+We linked standardized door addresses to Taipei City’s address registry. We retained subnumbers and required a unique match for distance calculations. We measured straight-line distances in metres from the matched point to the nearest MRT entrance, evening collection stop and fixed waste drop-off site. Current municipal data may differ from conditions on the transaction date.
+
+## 3.2 &nbsp; Sample selection
+
+We retained residential sales of land and buildings, including transactions with parking, in three building categories. Records needed positive prices and areas and a unique, nonempty transaction identifier. We screened out apparent repeats, identified related-party sales and transactions later than the archive’s internal quarter.
+
+<p class="caption">Table 1. Selection of the common regression sample</p>
+
+<table>
+<tr><th>Selection step</th><th>Removed at step</th><th>Sales retained</th></tr>
+<tr><td>Screened residential transactions</td><td>—</td><td>70,168</td></tr>
+<tr><td>Unique address match</td><td>1,020</td><td>69,148</td></tr>
+<tr><td>Complete required fields</td><td>13,173</td><td>55,975</td></tr>
+</table>
+
+Of the located sales, 7,703 lacked age only, 4,888 lacked relative floor only and 582 lacked both. These mutually exclusive groups explain all 13,173 exclusions at the final step. The resulting sample represents 79.8% of screened sales. Homes with incomplete records may differ systematically from those retained.
+
+## 3.3 &nbsp; Variable construction {.newpage}
+
+### 3.3.1 &nbsp; Price, area and building characteristics
+
+We multiply the registered unit price in NT dollars per square metre by 3.305785 and divide by 10,000. The resulting unit is NT$10,000 per ping. Dividing the transferred area in square metres by 3.305785 gives recorded ping, which can include parking. Age is elapsed time from completion to sale in years. Relative floor is the unit’s floor divided by the number of floors in the building.
+
+We code a top-floor sale separately from an explicit rooftop disclosure. For example, a fifth-floor apartment in a five-storey building has relative floor one and a top-floor indicator of one. Its disclosure indicator is zero unless the remarks contain 頂樓加蓋. Separate indicators capture balcony and other extensions. Fifteen disclosed sales occur below the recorded top floor, suggesting some classification error.
+
+### 3.3.2 &nbsp; Accessibility and management
+
+We count a scheduled arrival at or after 18:00 as evening service. Multiple visits to the same stop do not create multiple locations. The management variable records whether a management organization exists. It cannot identify a staffed lobby, service quality or a shared garbage room.
+
+## 3.4 &nbsp; Final sample characteristics
+
+<p class="caption">Table 2. Distribution of selected characteristics across 55,975 sales</p>
+
+<table>
+<tr><th>Characteristic</th><th>Mean</th><th>Std. dev.</th><th>25th pct.</th><th>Median</th><th>75th pct.</th></tr>
+<tr><td>Price (NT$10,000 per ping)</td><td>76.68</td><td>28.28</td><td>57.43</td><td>71.99</td><td>90.00</td></tr>
+<tr><td>Area (ping)</td><td>37.17</td><td>25.60</td><td>21.93</td><td>31.90</td><td>44.54</td></tr>
+<tr><td>Age (years)</td><td>27.68</td><td>16.61</td><td>12.63</td><td>30.85</td><td>41.90</td></tr>
+<tr><td>Relative floor</td><td>0.62</td><td>0.27</td><td>0.40</td><td>0.62</td><td>0.83</td></tr>
+<tr><td>MRT entrance (m)</td><td>584</td><td>489</td><td>276</td><td>449</td><td>711</td></tr>
+<tr><td>Evening stop (m)</td><td>87</td><td>60</td><td>48</td><td>75</td><td>113</td></tr>
+<tr><td>Fixed site (m)</td><td>1,173</td><td>708</td><td>641</td><td>1,052</td><td>1,536</td></tr>
+</table>
+
+The sample includes 15,237 walk-up, 16,845 mid-rise and 23,893 high-rise transactions. A management organization is recorded for 38,422 sales. The median recorded area of 31.90 ping places the 30-ping comparison near the centre of the sample.
+
+<p class="note">Source: <a href="https://github.com/tinsangbeeping/pba-project-team14/blob/68176a8f614d517e9f53636e0b7b3c3a4678f63a/final_project/08_build_data.py">08_build_data.py</a>, <a href="https://github.com/tinsangbeeping/pba-project-team14/blob/68176a8f614d517e9f53636e0b7b3c3a4678f63a/final_project/09_all.py">09_all.py</a>, <a href="https://github.com/tinsangbeeping/pba-project-team14/blob/68176a8f614d517e9f53636e0b7b3c3a4678f63a/final_project/10_city.py">10_city.py</a> and the common sample in <a href="https://github.com/tinsangbeeping/pba-project-team14/blob/68176a8f614d517e9f53636e0b7b3c3a4678f63a/final_project/output/garbage_sales.csv.gz">the working data</a>. Statistics weight each sale equally.</p>
+
+# 4  Methodology {#method .newpage}
+
+## 4.1  Two comparisons using the same sales
+
+We estimate log price per ping by ordinary least squares. The original sequence shows how the building comparison changes as controls enter. Each row retains the earlier terms.
+
+<p class="caption">Table 3. Cumulative model specifications</p>
+
+<table>
+<tr><th>Model</th><th>Terms added at this step</th><th>Parameters</th></tr>
+<tr><td>M1</td><td>Building type, with walk-ups as the reference</td><td>3</td></tr>
+<tr><td>M2</td><td>Log area, age, relative floor, district and sale quarter</td><td>39</td></tr>
+<tr><td>M3</td><td>MRT, evening stop, fixed site and management</td><td>43</td></tr>
+<tr><td>M4</td><td>Top floor, rooftop, balcony and other extensions</td><td>47</td></tr>
+<tr><td>M5</td><td>Building-type interactions and area × rooftop</td><td>54</td></tr>
+</table>
+
+M3 introduces MRT access together with waste access and management. Its improvement therefore cannot tell us what the latter features add once we already know MRT distance. We regroup the same predictors for the main test.
+
+**Conventional baseline.** We take M2 and add MRT proximity, top-floor status and its interactions with building type. A top-floor unit can differ from other units even in the absence of an extension.
+
+**Services.** We add proximity to evening stops and fixed sites, a management indicator and interactions between evening proximity and building type. These allow the relationship to differ across walk-ups, mid-rises and high-rises.
+
+**Full model (M5).** We add rooftop, balcony and other extension indicators. The rooftop coefficient can vary with building type and log area. Both sequences now give exactly the same fitted model. The order determines how much shared predictive information each step receives.
+
+**Management test (M6).** We add management interactions with both waste distances. We test whether these two coefficients jointly equal zero. M6 is an exploratory check outside the main comparison.
+
+## 4.2  Interpreting the coefficients
+
+For a change of b in fitted log price, we report 100 × (exp(b) − 1) percent. A one-unit increase in each proximity measure means 100 metres closer. We centre log area at 30 ping. District and quarter indicators account for average differences across the 12 districts and 23 sale quarters.
+
+# 4.3  Uncertainty and prediction {#validation .newpage}
+
+## Comparing similar homes
+
+We use an address-clustered covariance matrix because sales at the same door can share noise, upkeep and street access. We sum contributions within each address and apply a finite-sample correction. The reported coefficient intervals use two-sided 95% limits. We test related terms jointly when one feature enters through several coefficients.
+
+As a geographic check, we replace district indicators with a separate intercept for every 250 m grid cell within each district. We subtract each cell’s mean from the outcome and predictors before fitting the regression. Only variation within cells identifies the slopes. A cell is a square, so homes in it can be more than 250 m apart.
+
+The comparison removes average differences between cells but leaves differences within a street or building. It can also reduce the variation available to estimate distances. A change in a coefficient under this check is evidence of sensitivity to geography.
+
+## Predicting sales at unseen addresses
+
+We split addresses into five folds and repeat the procedure five times. Each model uses the same partitions. In every split, all sales sharing an address stay together. We fit on four folds and evaluate the remaining one, giving 25 training fits per model. We multiply exponentiated predictions by the training mean of exponentiated residuals to correct for retransformation from logs.
+
+The root mean squared error (RMSE) gives more weight to large errors. The mean absolute error (MAE) measures the average absolute miss. Both use price per ping. These splits evaluate unseen addresses within the study period and do not test forecasts for later quarters.
+
+## Measuring the improvement
+
+We subtract the extended model’s RMSE from the baseline RMSE. A positive difference means better prediction. For each of 2,000 bootstrap draws we sample 27,455 addresses with replacement and apply identical address counts to both models’ saved squared errors. We retain all sales at each selected address and take the 2.5th and 97.5th percentiles of the paired differences.
+
+These intervals describe variation in held-out losses for fixed predictions. They omit uncertainty from refitting, choosing alternative predictors or changing the folds. The coefficient tests answer a separate question about associations within the fitted model.
+
+# 5  Results {#results .newpage}
+
+## 5.1  What remains of the building price gap?
+
+**The fitted high-rise gap falls by 35.00 percentage points after adjustment.** The mid-rise comparison follows a similar pattern. Both comparisons use identical sales, so the changes cannot come from dropping observations as controls enter.
+
+<img src="figures/building_gaps.png" alt="Figure 1. Fitted price per ping relative to walk-ups, with 95% confidence intervals.">
+<p class="caption">Figure 1. Fitted price per ping relative to walk-ups, with 95% confidence intervals.</p>
+
+<p class="caption">Table 4. Estimated percentage gaps relative to walk-ups</p>
+
+<table>
+<tr><th>Building class</th><th>M1 gap</th><th>95% interval</th><th>M2 gap</th><th>95% interval</th></tr>
+<tr><td>High-rise</td><td>44.65%</td><td>42.21 to 47.13</td><td>9.65%</td><td>8.01 to 11.31</td></tr>
+<tr><td>Mid-rise</td><td>26.95%</td><td>25.41 to 28.51</td><td>3.94%</td><td>2.82 to 5.07</td></tr>
+</table>
+
+M1 compares each building class with all walk-ups. M2 compares sales at the same recorded area, age and relative floor, within the same district and sale quarter. Area and district enter alongside other controls, so we cannot assign the change to any single variable.
+
+## 5.2  What should count as a conventional feature?
+
+The remaining gap motivates a second question. If a property analyst already knows how close the home is to an MRT entrance and whether it occupies the top floor, how much more can the analyst learn from municipal records and transaction remarks?
+
+We include those two familiar features in the conventional baseline before testing services and extensions. This makes the improvement harder to attribute to transit accessibility alone.
+
+<p class="note">Source: <a href="https://github.com/tinsangbeeping/pba-project-team14/blob/68176a8f614d517e9f53636e0b7b3c3a4678f63a/final_project/output/unified_effects.csv">Building contrasts</a>, M1 and M2. Intervals use address-clustered standard errors.</p>
+
+# 5.3  Do less visible features improve prediction? {#gain .newpage}
+
+**Adding services and extension records reduces RMSE by NT$1,983 per ping, or 1.12% of the conventional model’s error.** Adjusted R² for log price rises by 1.29 percentage points. The absolute change in error is small compared with the remaining RMSE of about NT$175,318 per ping.
+
+<p class="caption">Table 5. Repeated five-fold validation at unseen addresses</p>
+
+<table>
+<tr><th>Model</th><th>Terms¹</th><th>Adjusted R²</th><th>RMSE</th><th>MAE</th></tr>
+<tr><td>Conventional</td><td>43</td><td>0.6355</td><td>17.7301</td><td>12.2913</td></tr>
+<tr><td>Add services</td><td>48</td><td>0.6455</td><td>17.5578</td><td>12.1731</td></tr>
+<tr><td>Add extensions (M5)</td><td>54</td><td>0.6484</td><td>17.5318</td><td>12.1393</td></tr>
+<tr><td>Management interactions (M6)</td><td>56</td><td>0.6485</td><td>17.5287</td><td>12.1373</td></tr>
+</table>
+
+<p class="note">¹ Number of fitted coefficients including the intercept. Errors are in NT$10,000 per ping. Every row uses 55,975 sales and the same address partitions.</p>
+
+<p class="caption">Table 6. Paired reductions in RMSE, in NT dollars per ping</p>
+
+<table>
+<tr><th>Comparison</th><th>Reduction</th><th>95% bootstrap interval</th></tr>
+<tr><td>Conventional to services</td><td>1,724</td><td>955 to 2,488</td></tr>
+<tr><td>Services to M5</td><td>259</td><td>69 to 427</td></tr>
+<tr><td>Conventional to M5</td><td>1,983</td><td>1,195 to 2,781</td></tr>
+<tr><td>M5 to M6</td><td>32</td><td>−18 to 81</td></tr>
+</table>
+
+Services account for about 87% of the improvement in this order. The interval for the combined gain lies above zero. The 11 additional coefficients also differ jointly from zero in M5 (F = 60.51, p < 0.001). Neither result tells us whether buyers noticed a feature.
+
+## 5.4  Which features add information on their own?
+
+<p class="caption">Table 7. Increase in RMSE when one group is removed from M5</p>
+
+<table>
+<tr><th>Group omitted</th><th>NT$ per ping</th><th>95% bootstrap interval</th></tr>
+<tr><td>MRT access</td><td>5,402</td><td>4,538 to 6,218</td></tr>
+<tr><td>Waste access and interactions</td><td>1,729</td><td>976 to 2,491</td></tr>
+<tr><td>All extension terms</td><td>259</td><td>69 to 427</td></tr>
+<tr><td>Management indicator</td><td>−5</td><td>−87 to 92</td></tr>
+</table>
+
+Waste access contributes most of the service gain. Management alone adds little predictive accuracy once the other measures are available. The omission results overlap and cannot be added. MRT access is already in the conventional baseline, which explains why its larger contribution falls outside the combined gain.
+
+<p class="note">Sources: housing/models.csv, gains.csv and tests.csv, plus <a href="https://github.com/tinsangbeeping/pba-project-team14/blob/68176a8f614d517e9f53636e0b7b3c3a4678f63a/final_project/output/unified_gains.csv">omission tests</a>. All amounts use unrounded errors.</p>
+
+# 5.5  Does the neighbourhood change the result? {#grid .newpage}
+
+A home near an evening stop may sit on a busy road. Comparing it with a home across the district can mix differences in local streets with differences in collection access. Figure 2 repeats the comparison among homes in the same grid cell.
+
+<img src="figures/local_services.png" alt="Figure 2. Adjusted percentage differences and 95% intervals under two geographic controls.">
+<p class="caption">Figure 2. Adjusted percentage differences and 95% intervals under two geographic controls.</p>
+
+<p class="note">Distances represent 100 metres closer. Management compares registered presence with absence. Each evening estimate applies to the indicated building class.</p>
+
+For walk-ups, the evening-stop estimate moves from −5.66% to +0.18% (95% interval −0.67% to +1.04%). For mid-rises the local estimate is −0.38% (−1.25% to +0.50%). Neither gives a clear direction. For high-rises the local estimate remains negative at −2.49% (−3.59% to −1.37%). A joint test rejects equal evening slopes across classes in the grid model (F = 8.85, p < 0.001).
+
+The fixed-site estimate changes sign. In contrast, the MRT estimate remains positive under both comparisons. This is why a predictive gain from waste access can coexist with uncertainty about what a closer stop means for residents. A distance can help locate a home in the city even when nearby homes show little price difference.
+
+<p class="note">Sources: <a href="https://github.com/tinsangbeeping/pba-project-team14/blob/68176a8f614d517e9f53636e0b7b3c3a4678f63a/final_project/output/unified_effects.csv">Local contrasts</a> and <a href="https://github.com/tinsangbeeping/pba-project-team14/blob/68176a8f614d517e9f53636e0b7b3c3a4678f63a/final_project/output/unified_tests.csv">joint tests</a>, M5 and grid250.</p>
+
+# 5.6  Can management substitute for public collection? {#management .newpage}
+
+If a building arranges waste disposal for residents, a shorter walk to a truck may matter less. M6 asks whether the price association with proximity changes when a management organization is registered, holding building type and the other M5 terms fixed.
+
+<p class="caption">Table 8. M6 estimates for a 100 m reduction in distance</p>
+
+<table>
+<tr><th>Service</th><th>No organization</th><th>Organization</th><th>Interaction p</th></tr>
+<tr><td>Evening stop, walk-up</td><td>−5.66%</td><td>−5.21%</td><td>0.672</td></tr>
+<tr><td>Fixed site, all classes</td><td>+0.40%</td><td>+0.30%</td><td>0.066</td></tr>
+</table>
+
+<p class="note">The p-values test differences in log-price slopes. M6 allows the evening slope to vary by building class but imposes a common management interaction across classes.</p>
+
+The two interactions are jointly inconclusive (F = 1.74, p = 0.176). The prediction gain is about NT$32 per ping, with an interval that includes zero. We retain M5 for interpretation. The estimates offer little evidence that management registration changes the price association with waste access.
+
+## Why this test has limits
+
+<p class="caption">Table 9. Number of transactions by management status</p>
+
+<table>
+<tr><th>Building type</th><th>No organization</th><th>Organization</th></tr>
+<tr><td>Walk-up</td><td>14,065</td><td>1,172</td></tr>
+<tr><td>Mid-rise</td><td>3,058</td><td>13,787</td></tr>
+<tr><td>High-rise</td><td>430</td><td>23,463</td></tr>
+</table>
+
+Only 430 high-rise sales lack a registered organization, while relatively few walk-ups have one. This imbalance limits comparisons of otherwise similar buildings. A registered organization might arrange cleaning without providing waste storage. A building without one might still have a private arrangement.
+
+To distinguish these possibilities, a follow-up survey could verify shared bins, staffed collection and whether residents actually meet the truck. Comparing homes with and without verified disposal arrangements on similar streets would address the substitution question more directly.
+
+<p class="note">Sources: housing/contrasts.csv, tests.csv, gains.csv and coverage.csv. Counts refer to sales, including repeat sales at the same address.</p>
+
+# 5.7  Model performance and limitations {#diagnostics .newpage}
+
+<p class="caption">Table 10. Fit and repeated address-level cross-validation</p>
+
+<table>
+<tr><th>Model</th><th>Sales</th><th>Adjusted R² (log)</th><th>RMSE</th><th>MAE</th></tr>
+<tr><td>M1</td><td>55,975</td><td>0.1893</td><td>25.96</td><td>18.81</td></tr>
+<tr><td>M2</td><td>55,975</td><td>0.6031</td><td>18.29</td><td>12.79</td></tr>
+<tr><td>M3</td><td>55,975</td><td>0.6441</td><td>17.59</td><td>12.19</td></tr>
+<tr><td>M4</td><td>55,975</td><td>0.6451</td><td>17.59</td><td>12.19</td></tr>
+<tr><td>M5</td><td>55,975</td><td>0.6484</td><td>17.53</td><td>12.14</td></tr>
+</table>
+
+*Adjusted R² describes in-sample log prices. Prediction errors use NT$10,000 per ping on held-out addresses. Source: <a href="https://github.com/tinsangbeeping/pba-project-team14/blob/68176a8f614d517e9f53636e0b7b3c3a4678f63a/final_project/output/unified_models.csv">unified_models.csv</a> and <code>models</code> in <a href="https://github.com/tinsangbeeping/pba-project-team14/blob/68176a8f614d517e9f53636e0b7b3c3a4678f63a/final_project/report/pba.R">pba.R</a>.
+
+Adding area, age, relative floor, district and quarter cuts RMSE by NT$76,619 per ping. In contrast, the M2 to M3 improvement of NT$7,016 includes MRT access. Attributing all of this to everyday services would substantially overstate the gain in Table 6. The conventional baseline also includes top-floor terms, so subtracting these two gains cannot isolate MRT access.
+
+## Where errors are largest
+
+<img src="figures/errors.png" alt="Figure 3. Held-out RMSE by group of predicted price, in NT$10,000 per ping.">
+<p class="caption">Figure 3. Held-out RMSE by group of predicted price, in NT$10,000 per ping.</p>
+
+Grouping transactions by their predicted price reveals a limitation that the average error obscures. The highest group has an RMSE of 30.9, almost three times the 10.7 observed in the lowest group. The model underpredicts the highest group by an average of NT$30,300 per ping. A single citywide error figure can therefore give an overly optimistic impression for expensive homes.
+
+The folds keep sales at a single address together, but nearby buildings can still fall into different folds. A test that holds out entire neighbourhoods would ask a harder question about prediction in unfamiliar areas.
+
+<p class="note">Source: <a href="https://github.com/tinsangbeeping/pba-project-team14/blob/68176a8f614d517e9f53636e0b7b3c3a4678f63a/final_project/output/unified_residuals.csv">Validation by predicted price group</a>, M5. The ten groups contain similar numbers of sales.</p>
+
+# 5.8  An illustration in metres {#illustration .newpage}
+
+Extension disclosures add only NT$259 per ping in predictive accuracy across the full sample. A feature with a small average contribution can still distinguish particular homes. Consider two otherwise similar top-floor walk-ups with 30 ping of registered area.
+
+A recorded rooftop extension is associated with a 4.94% higher fitted price per ping (95% interval 3.66% to 6.24%). A home 100 m closer to an MRT entrance has a fitted price 1.41% higher. Dividing the two log-price coefficients expresses the first difference in units of the second.
+
+<p class="eq">D(30) = 100 × 0.04823455 / 0.01397233 = 345.21 metres.</p>
+
+For illustration, take a disclosed sale 700 metres from an entrance. The model assigns about the same fitted log price to an otherwise identical unflagged home 355 metres from an entrance. These distances describe a comparison between model predictions. We did not observe a household choosing between those homes.
+
+<p class="caption">Table 11. Adjusted walk-up comparisons and 95% Fieller intervals</p>
+
+<table>
+<tr><th>Area</th><th>M5 premium</th><th>M5 metres</th><th>95% interval (m)</th><th>Alternative (m)</th></tr>
+<tr><td>20 ping</td><td>11.71%</td><td>793</td><td>658 to 935</td><td>460</td></tr>
+<tr><td>30 ping</td><td>4.94%</td><td>345</td><td>255 to 439</td><td>292</td></tr>
+<tr><td>40 ping</td><td>0.39%</td><td>28</td><td>−98 to 154</td><td>173</td></tr>
+</table>
+
+## What changes with apartment size?
+
+The interaction between disclosure and log area is negative (−0.1542, clustered SE 0.0187). Smaller homes show a larger proportional gap. At 40 ping the M5 interval includes zero. A model allowing different size, age and MRT relationships by building class gives 292 m at 30 ping and 173 m at 40 ping. Model choice matters especially at the extremes.
+
+In the neighbourhood comparison the 30-ping disclosure gap remains positive at 5.26%, but the local MRT slope also changes. The 345 m calculation applies specifically to M5. It cannot establish how far a buyer would walk for more space or how much usable space a disclosure represents.
+
+<p class="note">Source: <a href="https://github.com/tinsangbeeping/pba-project-team14/blob/68176a8f614d517e9f53636e0b7b3c3a4678f63a/final_project/report/figures/estimates_R.csv">Size comparisons</a>. Appendix A explains the conversion and interval checks.</p>
+
+# 6  Conclusion {#conclusion .newpage}
+
+The starting question was why Taipei high-rises sell for more per ping than walk-ups. Among 55,975 transactions, the estimated gap falls from 44.65% to 9.65% once we account for the homes’ physical characteristics, district and sale quarter. A building label alone gives a misleading impression of the price difference between comparable homes.
+
+**Everyday services and extension disclosures add a modest amount of predictive information.** Once the model already includes MRT access and top-floor position, the additional records reduce RMSE at unseen addresses by 1.12%. Waste access contributes most of the gain from services. A management indicator on its own contributes little additional predictive accuracy.
+
+## 6.1  Why the comparison area matters
+
+The evening garbage stop illustrates the distinction between predicting price and explaining an amenity. A district-wide comparison suggests that walk-ups closer to stops sell for less. Within small neighbourhood cells, the estimate is close to zero for walk-ups and mid-rises, while it remains negative for high-rises. We therefore see no basis for assigning one citywide discount to homes near collection stops.
+
+We also find insufficient evidence that management registration changes these relationships. The transactions do not record which residents have shared disposal facilities. They cannot reveal whether a buyer overlooked a feature, considered it carefully or changed a bid because of it.
+
+## 6.2  Implications for housing comparisons
+
+For an analyst comparing two properties, the first step is to match their physical characteristics, location and sale period. Service data can then refine the prediction. For a household considering a particular building, checking the actual collection arrangements is more informative than relying on a management flag.
+
+Future work could match each sale to services operating on that date, measure walking routes and verify building facilities. A survey asking buyers which features they considered before and after moving would directly address the original motivation behind this study.
+
+# 7  References and reproducibility {#sources .newpage}
+
+Lin, C.-L., &amp; Lin, J.-H. (2014). <a href="https://econ.ntu.edu.tw/ter/new/data/new/TER42-2/TER422-2AbstractE.pdf">School characteristics, geographical distance and Taipei housing prices</a>. <em>Taiwan Economic Review, 42</em>(2), 215–271.
+
+Rosen, S. (1974). <a href="https://doi.org/10.1086/260169">Hedonic prices and implicit markets</a>. <em>Journal of Political Economy, 82</em>(1), 34–55.
+
+Ministry of the Interior, Taiwan. <a href="https://plvr.land.moi.gov.tw/">Actual-price registration records</a>. Taipei residential sales, 2021 through the available part of 2026.
+
+Taipei City Government. <a href="https://data.taipei/dataset/detail?id=b7c8e724-1e98-45ee-a0bd-f3840623ed97">Address points</a>, <a href="https://data.taipei/dataset/detail?id=cfa4778c-62c1-497b-b704-756231de348b">MRT entrances</a>, <a href="https://data.taipei/dataset/detail?id=6bb3304b-4f46-4bb0-8cd1-60c66dcd1cae">garbage truck schedules</a> and <a href="https://data.taipei/dataset/detail?id=1acf38f3-1509-4cb1-898a-9b1d4f31a3af">fixed drop-off sites</a>. Taipei Open Data, downloaded December 14, 2026.
+
+## 7.1  Reproducing the analysis
+
+The <a href="https://github.com/tinsangbeeping/pba-project-team14/blob/68176a8f614d517e9f53636e0b7b3c3a4678f63a/final_project/README.md">Team 14 repository</a> supplies the working data, saved folds and original M1–M5 estimates. Links to those inputs identify revision 68176a8. The new comparison scripts accompany this local draft. From the repository root, run the following commands with the project Python environment.
+
+<code>python final_project/report/housing/compare.py</code>
+
+<code>python final_project/report/report_figures.py</code>
+
+The first command recreates Tables 5, 6, 8 and 9 from the de-identified sample. The second draws Figures 1 and 2 using the archived contrasts and requires Matplotlib. Tables 4, 7 and 10 use the original results in <a href="https://github.com/tinsangbeeping/pba-project-team14/blob/68176a8f614d517e9f53636e0b7b3c3a4678f63a/final_project/17_unified.py">17_unified.py</a> outputs. The R script <a href="https://github.com/tinsangbeeping/pba-project-team14/blob/68176a8f614d517e9f53636e0b7b3c3a4678f63a/final_project/report/pba.R">pba.R</a> reproduces the original five models. The local housing/compare.R extends that sequence.
+
+The geographic check requires local coordinates excluded from the shared data. Its saved estimates remain available for inspection. The report uses fixed tables and should be updated if inputs change.
+
+## 7.2 &nbsp; AI assistance
+
+Team 14 used ChatGPT and Codex for research framing, source searches, data preparation, analysis code, statistical interpretation, figure preparation, writing and formatting. This assistance covered the calculations and prose throughout the report. Automated checks do not constitute independent student verification.
+
+# Appendix A  Checking the distance illustration {#appendix .newpage}
+
+## A.1  From log prices to distance
+
+For a walk-up of s ping, we compare fitted log prices after changing only the disclosure indicator. The common terms cancel. The resulting contrast and its percentage conversion are
+
+<p class="eq">r(s) = β<sub>R</sub> + β<sub>SR</sub> ln(s / 30), &nbsp;&nbsp; premium(s) = 100 [exp{r(s)} − 1]. &nbsp; (A1)</p>
+
+The fitted log-price change for moving D metres closer is β<sub>M</sub>D / 100. Equating this quantity to r(s) gives a distance in metres.
+
+<p class="eq">D(s) = 100 r(s) / β<sub>M</sub>. &nbsp; (A2)</p>
+
+Here β<sub>R</sub> denotes the disclosure coefficient at 30 ping, β<sub>SR</sub> its interaction with log area and β<sub>M</sub> the change per 100 m closer. Removing the 560 highest-leverage observations changes the 30-ping estimate from 345 to 316 metres.
+
+## A.2  Fieller and bootstrap intervals
+
+For a proposed ratio t in hundreds of metres, we test whether the estimated contrast r − tβ<sub>M</sub> is compatible with zero. Its estimated variance is
+
+<p class="eq">Var(r) + t² Var(β<sub>M</sub>) − 2t Cov(r, β<sub>M</sub>). &nbsp; (A3)</p>
+
+Keeping the values that pass the two-sided 5% test and converting to metres gives a 95% Fieller interval of 255 to 439 metres at 30 ping. A weak denominator can produce an unbounded confidence set. We withhold a simple conversion when the MRT slope cannot support it.
+
+We drew 27,455 address identifiers with replacement and carried every transaction at each selected address into the resample. Each of 999 draws refitted all 54 M5 parameters and computed a new ratio using the paired rooftop and MRT estimates.
+
+The middle 95% of bootstrap distances extend from 256.87 to 433.85 metres. The close agreement with Fieller’s interval suggests that the choice of interval procedure has little influence here. Both calculations use the same transactions and specification. Neither addresses errors in the remarks or confounding by unobserved amenities.
+
+<p class="note">Sources: <a href="https://github.com/tinsangbeeping/pba-project-team14/blob/68176a8f614d517e9f53636e0b7b3c3a4678f63a/final_project/report/analysis.R">analysis.R</a>, <a href="https://github.com/tinsangbeeping/pba-project-team14/blob/68176a8f614d517e9f53636e0b7b3c3a4678f63a/final_project/report/bootstrap.R">bootstrap.R</a> (seed 1407) and <a href="https://github.com/tinsangbeeping/pba-project-team14/blob/68176a8f614d517e9f53636e0b7b3c3a4678f63a/final_project/report/figures/door_draws.csv">door_draws.csv</a>. The main R script reads the saved draws to calculate percentile endpoints.</p>

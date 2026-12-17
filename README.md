@@ -1,3 +1,17 @@
+# Beyond Location · Team 14
+
+[Final report, 18 pages](final_project/report/housing/Team14_Merged.pdf) · [Report source](final_project/report/housing/Team14_Merged.qmd) · [Analysis and printing](final_project/report/housing/README.md)
+
+[A1 poster](final_project/report/housing/Team14_Poster_A1.pdf) · [Eight A4 sheets with trim marks](final_project/report/housing/Team14_A4_8_Trim.pdf) · [Eight borderless A4 sheets](final_project/report/housing/Team14_A4_8_Borderless.pdf)
+
+The final analysis compares 55,975 Taipei transactions at 27,455 addresses. Waste access, management and extension disclosures together reduce held-out RMSE by 1.12% beyond conventional characteristics. The local waste-access association varies by building type.
+
+---
+
+## Earlier project material
+
+The original links below refer to earlier work on rooftop extensions and MRT access.
+
 # How much closer to the MRT is a rooftop extension worth?
 
 **Taipei housing • NTHU ISS4066 • Team 14 • Four contributors**

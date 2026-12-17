@@ -1,0 +1,34 @@
+@page {
+ size:A4; margin:23mm 24mm 22mm;
+ @top-left {content:"TEAM 14     /     TAIPEI HOUSING PRICES";font:9pt sans-serif;color:#25485c;letter-spacing:1px}
+ @top-right {content:"ISS4066     ·     PBA";font:9pt sans-serif;color:#25485c}
+ @bottom-center {content:counter(page);font:10pt serif}
+}
+@page:first { @top-left{content:none} @top-right{content:none} }
+* {box-sizing:border-box}
+body,main {margin:0;max-width:none;font:11.5pt/1.43 "Latin Modern Roman",serif;color:#18212a}
+h1,h2,h3{line-height:1.2;margin:15pt 0 8pt;break-after:avoid}
+h1{font-size:17pt;color:#183e53}
+h2{font-size:14pt} h3{font-size:12pt}
+.newpage{break-before:page;margin-top:0}
+p{margin:0 0 10pt}
+a{color:#205876;text-decoration:none}
+table{border-collapse:collapse;width:100%;font-size:10.4pt;border-block:1pt solid #284859;margin:5pt 0 10pt;font-variant-numeric:tabular-nums}
+td,th{padding:4pt 3pt;text-align:right;vertical-align:top}
+td:first-child,th:first-child{text-align:left}
+th{border-bottom:1px solid #677e88}
+tbody tr:nth-child(even){background:#f1f5f6}
+img{display:block;width:100%;margin:10pt auto 3pt}
+.caption,.note{font-size:10pt;line-height:1.32;color:#304b5c}
+.caption{text-align:center;margin:6pt 0;font-weight:bold}
+.eq{text-align:center}
+code{font-size:9pt}
+.cover{font: bold 28pt/1.14 "Latin Modern Roman",serif;margin:25pt 0 12pt;color:#183e53}
+.meta{font:10pt/1.55 sans-serif;color:#324f60;letter-spacing:.4pt}
+nav a{display:block;padding:4pt 0;border-bottom:.5pt solid #ccd8dd}
+nav a:after{content:target-counter(attr(href),page);float:right}
+@media screen{body{max-width:162mm;margin:3em auto}.newpage{margin-top:2em}}
+nav a{padding:2pt 0}
+table{font-size:10pt;margin:4pt 0 7pt}
+td,th{padding:2.6pt 3pt}
+img[src*="bootstrap"]{max-height:45mm;object-fit:contain}
