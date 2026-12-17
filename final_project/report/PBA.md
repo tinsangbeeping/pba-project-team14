@@ -2,7 +2,7 @@
 
 ## First setup or refresh
 
-Open `pba-project-team14.Rproj`. Save open edits and run `git status -sb` in **Terminal**. For the final report, use `git fetch origin`, `git switch team14-merged-report` and `git pull --ff-only`. If Git reports a conflict or divergent history, keep your changes and inspect `git status`. Do not reset the project.
+Open `pba-project-team14.Rproj`. Save open edits and run `git status -sb` in **Terminal**. For the final report, use `git fetch origin`, `git switch main` and `git pull --ff-only`. If Git reports a conflict or divergent history, keep your changes and inspect `git status`. Do not reset the project.
 
 Restart R with Ctrl+Shift+F10. Run this in the **R Console** from the repository root.
 
@@ -10,7 +10,7 @@ Restart R with Ctrl+Shift+F10. Run this in the **R Console** from the repository
 source("final_project/setup.R", encoding = "UTF-8")
 ```
 
-The [setup script](../setup.R) compares HEAD to the locally cached origin/team14-merged-report after your pull, checks required files, refits M1–M5 and verifies clustered standard errors and saved bootstrap endpoints. It installs missing knitr and rmarkdown packages from CRAN, using Windows binaries on Windows. Quarto itself is a separate program. The script looks for it on PATH and in RStudio's bundled location. It tests the showcase render in a temporary directory. In an interactive session a plot and a viewer tab may open.
+The [setup script](../setup.R) compares HEAD to the locally cached origin/main after your pull, checks required files, refits M1–M5 and verifies clustered standard errors and saved bootstrap endpoints. It installs missing knitr and rmarkdown packages from CRAN, using Windows binaries on Windows. Quarto itself is a separate program. The script looks for it on PATH and in RStudio's bundled location. It tests the showcase render in a temporary directory. In an interactive session a plot and a viewer tab may open.
 
 - **ANALYSIS PASS** means the statistical walkthrough works. Use the saved PDFs if the renderer is unavailable.
 - **RENDER PASS** means the supplementary showcase produced HTML locally. PDF regeneration uses an additional tool described in the [render guide](README.md).

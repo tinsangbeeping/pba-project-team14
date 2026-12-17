@@ -22,8 +22,20 @@ wald <- function(full, reduced) {
   Fstat <- drop(crossprod(a,solve(v[terms,terms,drop=FALSE],a)))/q
   c(df=q,F=Fstat,p=pf(Fstat,q,G-1,lower.tail=FALSE))
 }
-tests <- rbind(overlooked=wald(M5,Conventional), management_interactions=wald(M6,M5))
+# Test the same four groups as compare.py. The services test keeps extensions.
+no_services <- update(M5, . ~ . - evening - fixed - org - kind:evening)
+tests <- rbind(all_overlooked=wald(M5,Conventional), services=wald(M5,no_services),
+               extensions=wald(M5,Services), management_interactions=wald(M6,M5))
 print(tests)
-stopifnot(max(abs(tests[,"F"]-c(60.512709,1.740012)))<1e-4)
+reference <- read.csv(file.path(housing,"tests.csv"),check.names=FALSE)
+stopifnot(identical(rownames(tests),reference$terms),
+          all(tests[,"df"]==reference$df1), all(G-1==reference$df2),
+          max(abs(tests[,"F"]-reference$F))<1e-5,
+          max(abs(log(tests[,"p"])-log(reference$p)))<1e-4)
 print(with(d,table(kind,org)))
-print(read.csv(file.path(housing,"gains.csv")))
+# Compare paired point gains. Percentile endpoints come from the Python bootstrap.
+gains <- read.csv(file.path(housing,"gains.csv"))
+delta <- validation[gains$baseline,"RMSE"]-validation[gains$extended,"RMSE"]
+stopifnot(max(abs(delta-gains$RMSE_reduction))<1e-5)
+print(gains)
+message("PASS: model metrics, four clustered tests and four RMSE differences")

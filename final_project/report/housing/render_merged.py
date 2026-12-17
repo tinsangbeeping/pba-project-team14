@@ -4,4 +4,4 @@ import subprocess, os
 from weasyprint import HTML
 os.chdir(Path(__file__).resolve().parent)
 html=subprocess.check_output(['pandoc','-f','markdown','-t','html5','Team14_Merged.qmd']).decode()
-HTML(string='<!doctype html><meta charset="utf-8"><title>Beyond Location — What Explains Taipei Housing Prices?</title><style>'+Path('paper.css').read_text(encoding='utf-8')+'</style>'+html,base_url=Path.cwd().as_uri()+'/').write_pdf('Team14_Merged.pdf')
+HTML(string='<!doctype html><meta charset="utf-8"><title>Beyond Location: Taipei Housing Prices</title><style>'+Path('paper.css').read_text(encoding='utf-8')+'</style>'+html,base_url=Path.cwd().as_uri()+'/').write_pdf('Team14_Merged.pdf')

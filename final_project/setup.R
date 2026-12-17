@@ -11,17 +11,17 @@ local({
       if (length(x)==1L && is.null(attr(x,"status"))) x else NA_character_
     }
     head_id <- rev("HEAD")
-    remote_id <- rev("refs/remotes/origin/team14-merged-report")
+    remote_id <- rev("refs/remotes/origin/main")
     if (is.na(head_id) || is.na(remote_id) || head_id != remote_id) {
-      message("GIT: HEAD and cached origin/team14-merged-report do not match or are unavailable. Check git status -sb.")
-    } else message("GIT: HEAD matches cached origin/team14-merged-report at ", substr(head_id,1,10))
+      message("GIT: HEAD and cached origin/main do not match or are unavailable. Check git status -sb.")
+    } else message("GIT: HEAD matches cached origin/main at ", substr(head_id,1,10))
   } else message("GIT: unavailable in R. Check the Git tab or RStudio Terminal.")
   needed <- c("output/garbage_sales.csv.gz","output/door_folds.txt","output/unified_models.csv",
               "output/unified_folds.csv","output/equivalents.csv","output/unified_residuals.csv",
               "report/figures/door_draws.csv","report/pba.R","report/check_se.R",
               "report/housing/Team14_Merged.pdf","report/showcase.pdf","report/housing/Team14_Merged.qmd","report/showcase.qmd",
               "report/housing/Team14_Poster_A1.pdf","report/housing/Team14_A4_8_Trim.pdf",
-              "report/housing/Team14_A4_8_Borderless.pdf","report/housing/compare.py","report/housing/compare.R")
+              "report/housing/TRACE.md","report/housing/compare.py","report/housing/compare.R")
   missing <- needed[!file.exists(file.path("final_project",needed))]
   if(length(missing)) stop("Missing project files: ",paste(missing,collapse=", "))
   message("FILES: data, code, report and poster found.")
