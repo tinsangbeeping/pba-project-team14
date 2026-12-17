@@ -14,7 +14,7 @@ execute:
 **Research question.** How does the high-rise versus walk-up price-per-ping gap change after adjustment for district and floor area?
 
 ```{r}
-s <- read.csv("data/processed/taipei_residential_sales.csv", fileEncoding="UTF-8")
+s <- read.csv(file.path(if (file.exists("pba-project-team14.Rproj")) "." else "../..", "data/processed/taipei_residential_sales.csv"), fileEncoding="UTF-8")
 d <- subset(s, year==2026 & building_group %in% c("Walk-up apartment","High-rise (11+ floors)") &
   is.finite(price_per_ping_10k_ntd) & price_per_ping_10k_ntd>0 &
   is.finite(FAREA) & FAREA>0 & !is.na(DISTRICT) & nzchar(DISTRICT))

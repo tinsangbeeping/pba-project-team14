@@ -18,8 +18,13 @@ Which property and location characteristics are associated with Taipei residenti
 We use the Taipei City Actual Price Weekly Data snapshot `RPWeekData(1151103).csv`. We keep recorded sales categorized as house-and-land transactions, with or without parking, and exclude rental, pre-sale, land-only, and parking-only transactions. We require positive, nonmissing unit price and area. For the plots, we focus on 2026 transactions because historical coverage in this weekly snapshot is uneven. These figures are not necessarily representative of all 2026 Taipei sales.
 
 ```{r}
-source('script/1_prepare_data.R', encoding='UTF-8')
-source('script/2_create_figures.R', encoding='UTF-8')
+local({
+  root <- if (file.exists("pba-project-team14.Rproj")) "." else "../.."
+  old <- setwd(root)
+  on.exit(setwd(old))
+  source("script/1_prepare_data.R", local = TRUE, encoding = "UTF-8")
+  source("script/2_create_figures.R", local = TRUE, encoding = "UTF-8")
+})
 ```
 
 ## Figure 1: Prices across districts

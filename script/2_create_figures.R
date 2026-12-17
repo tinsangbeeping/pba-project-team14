@@ -4,7 +4,8 @@ if (!requireNamespace("ggplot2", quietly = TRUE)) {
 
 library(ggplot2)
 
-dir.create("figures", showWarnings = FALSE)
+figure_dir <- "script/archive/figures"
+dir.create(figure_dir, recursive = TRUE, showWarnings = FALSE)
 
 d <- read.csv(
   "data/processed/taipei_residential_sales.csv",
@@ -109,7 +110,7 @@ p1 <- ggplot(
 
 # Save Figure 1
 ggsave(
-  filename = "figures/figure1_district.png",
+  filename = file.path(figure_dir, "figure1_district.png"),
   plot = p1,
   width = 11,
   height = 7,
@@ -190,7 +191,7 @@ p2 <- ggplot(
   )
 
 ggsave(
-  filename = "figures/figure2_building_type.png",
+  filename = file.path(figure_dir, "figure2_building_type.png"),
   plot = p2,
   width = 10,
   height = 6,

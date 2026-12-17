@@ -18,7 +18,7 @@ execute:
 
 ```{r}
 # Run from the repository root after script/1_prepare_data.R.
-sales <- read.csv("data/processed/taipei_residential_sales.csv",
+sales <- read.csv(file.path(if (file.exists("pba-project-team14.Rproj")) "." else "../..", "data/processed/taipei_residential_sales.csv"),
                   fileEncoding = "UTF-8", stringsAsFactors = FALSE)
 d <- subset(sales, year == 2026 &
   building_group %in% c("Walk-up apartment", "High-rise (11+ floors)") &
