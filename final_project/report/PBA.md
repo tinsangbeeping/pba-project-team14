@@ -2,7 +2,7 @@
 
 ## First setup or refresh
 
-Open `pba-project-team14.Rproj`. Save open edits and run `git status -sb` in **Terminal**. If you are on `main`, run `git pull --ff-only origin main`. On `final-project-preparation`, use `git pull --ff-only origin final-project-preparation` instead. If Git reports a conflict or divergent history, keep your changes and inspect `git status`. Do not reset the project.
+Open `pba-project-team14.Rproj`. Save open edits and run `git status -sb` in **Terminal**. For the final report, use `git fetch origin`, `git switch team14-merged-report` and `git pull --ff-only`. If Git reports a conflict or divergent history, keep your changes and inspect `git status`. Do not reset the project.
 
 Restart R with Ctrl+Shift+F10. Run this in the **R Console** from the repository root.
 
@@ -10,10 +10,10 @@ Restart R with Ctrl+Shift+F10. Run this in the **R Console** from the repository
 source("final_project/setup.R", encoding = "UTF-8")
 ```
 
-The [setup script](../setup.R) compares HEAD to the locally cached origin/main after your pull, checks required files, refits M1–M5 and verifies clustered standard errors and saved bootstrap endpoints. It installs missing knitr and rmarkdown packages from CRAN, using Windows binaries on Windows. Quarto itself is a separate program. The script looks for it on PATH and in RStudio's bundled location. It tests both renders in a temporary directory. In an interactive session a plot and a viewer tab may open.
+The [setup script](../setup.R) compares HEAD to the locally cached origin/team14-merged-report after your pull, checks required files, refits M1–M5 and verifies clustered standard errors and saved bootstrap endpoints. It installs missing knitr and rmarkdown packages from CRAN, using Windows binaries on Windows. Quarto itself is a separate program. The script looks for it on PATH and in RStudio's bundled location. It tests the showcase render in a temporary directory. In an interactive session a plot and a viewer tab may open.
 
 - **ANALYSIS PASS** means the statistical walkthrough works. Use the saved PDFs if the renderer is unavailable.
-- **RENDER PASS** means both Quarto files produced HTML locally. PDF regeneration uses an additional tool described in the [render guide](README.md).
+- **RENDER PASS** means the supplementary showcase produced HTML locally. PDF regeneration uses an additional tool described in the [render guide](README.md).
 - **RENDER PENDING** means the optional render step needs attention. Check the reported package names and whether `quarto --version` works in Terminal.
 
 The setup check uses temporary R objects. To work through the results in your Environment pane, run the analysis below. Python, reticulate, Rtools and a fresh download of the city data are unnecessary for this walkthrough.
@@ -94,7 +94,7 @@ local({
 })
 ```
 
-Use [report.qmd](report.qmd) for the typeset paper. It reads the saved five-model comparison and recomputes the scenarios. Running [inspect.R](inspect.R) refreshes the paper figures and 42 scenarios. It uses some of the same object names, so use a fresh R session for each entry point.
+The [final report source](housing/Team14_Merged.qmd) uses stored figures and fixed table values. See the [build instructions](housing/README.md). Running [inspect.R](inspect.R) refreshes the R estimates and charts.
 
 ## Trace the input
 

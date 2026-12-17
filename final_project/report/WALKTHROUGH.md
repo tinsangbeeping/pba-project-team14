@@ -1,6 +1,6 @@
 # How to defend the analysis in RStudio
 
-Open [pba.R](pba.R) beside the [A1 poster](../poster/Team14_A1.pdf). Run the numbered sections in order, or run the whole file once and use the checks below in the Console. Work from the repository root.
+Open [pba.R](pba.R) beside the [A1 poster](housing/Team14_Poster_A1.pdf). Run the numbered sections in order, or run the whole file once and use the checks below in the Console. Work from the repository root.
 
 ```r
 source("final_project/report/pba.R", encoding = "UTF-8")
@@ -8,16 +8,14 @@ source("final_project/report/pba.R", encoding = "UTF-8")
 
 ## Match the R output to the paper and poster
 
-| Check in RStudio | Report pages | A1 panels | What to explain |
-|---|---|---|---|
-| `nrow(d)`, `G`, `counts`, `medians` | 3 | 05 | Why 55,975 sales enter M5 and 4,555 enter the descriptive comparison |
-| `formula(M5)`, `models` | 4 | 06 | Why M3 predicts almost as well and M5 answers the size question |
-| `inference["size:roof", ]`, [check_se.R](check_se.R) | 5 | 07 | Why the standard error changes when transactions share an address |
-| `headline`, [analysis.R](analysis.R) | 1, 4–5 | 01–04 | How 4.94% translates to 345 m and why the alternative gives 292 m |
-| `quantile(draws$metres, c(.025,.975))`, [bootstrap.R](bootstrap.R) | 6 | 08 | How the 257–434 m bootstrap interval compares with the 255–439 m Fieller interval |
-| [Diagnostics](checks.R) and [district estimates](figures/estimates_R.csv) | 7–9 | 08 and Q&A | What the models cannot establish about individual buyers |
-
-After checking each result, use the [four-person rehearsal guide](../poster/README.md) to practise explaining the evidence and its limits.
+| Evidence | Final report pages | What to explain |
+|---|---|---|
+| `nrow(d)`, `G`, `counts`, `medians` | 4–5, 13 | How the sample narrows to 55,975 sales, including 4,555 top-floor walk-ups |
+| `formula(M5)`, `models` | 6–8 | Why the building-type gap shrinks |
+| [Comparison code](housing/compare.py), [gains](housing/gains.csv) | 9–10 | Why RMSE falls by 1.12% |
+| [Grid estimates](../output/unified_effects.csv), [joint tests](housing/tests.csv) | 11–12 | How neighbourhood controls and management change the comparison |
+| [Clustered errors](check_se.R), [diagnostics](checks.R) | 13–14 | What the fitted coefficients and prediction errors mean |
+| `headline`, [bootstrap](bootstrap.R) | 15, 18 | How 4.94% translates to 345 m and how uncertainty is measured |
 
 ## Lines 3–10 • What is an observation?
 

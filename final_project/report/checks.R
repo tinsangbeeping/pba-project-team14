@@ -1,4 +1,4 @@
-# Run via report.qmd or inspect.R after analysis.R and visuals.R.
+# Run via inspect.R after analysis.R and visuals.R.
 y <- log(d$price_per_ping_10k_ntd)
 bread <- solve(crossprod(x))
 b <- drop(bread %*% crossprod(x,y))

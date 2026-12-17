@@ -5,7 +5,8 @@ rust <- "#B44B25"
 grey <- "#465D70"
 pale <- "#D5E0E4"
 canvas <- function(file,h){
-  png(file.path("figures",paste0(file,".png")),width=2000,height=2*h,res=144,bg="white")
+  folder <- if (file %in% c("distance","medians","errors")) "housing/figures" else "figures"
+  png(file.path(folder,paste0(file,".png")),width=2000,height=2*h,res=144,bg="white")
   par(mar=rep(0,4),xaxs="i",yaxs="i",family="sans",fg=ink,col=ink)
   plot.new()
   plot.window(c(0,1000),c(h,0))

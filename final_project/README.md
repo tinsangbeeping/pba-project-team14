@@ -6,16 +6,6 @@
 
 The final analysis compares 55,975 Taipei transactions at 27,455 addresses. Waste access, management and extension disclosures together reduce held-out RMSE by 1.12% beyond conventional characteristics. The local waste-access association varies by building type.
 
----
-
-## Earlier project material
-
-The original links below refer to earlier work on rooftop extensions and MRT access.
-
-# Taipei housing analysis
-
-[Public article](../README.md) · [Report PDF](report/report.pdf) · [Poster and printing](poster/README.md) · [Digital showcase](report/showcase.pdf)
-
 ## Start in RStudio
 
 Open `pba-project-team14.Rproj` and run the following from the repository root.
@@ -31,7 +21,7 @@ This refits M1–M5 in base R using 55,975 sales at 27,455 addresses. The script
 - [Working data and field definitions](output/README.md) explain how the sample was selected.
 - [Five-model comparison](UNIFIED.md) and [prediction errors](output/unified_models.csv) show what each block of variables adds.
 - [MRT equivalents](EQUIVALENTS.md) explain the distance calculation. The separate 937-sale study compares floors at matched addresses.
-- [Report sources and rendering](report/README.md) cover Quarto, PDF generation and rehearsal.
+- [Report sources and rendering](report/README.md) cover PDF generation and the optional showcase.
 
 ## Shared working data
 

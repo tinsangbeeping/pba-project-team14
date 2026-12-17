@@ -1,6 +1,6 @@
 # Team 14 · Beyond Location
 
-Read [What Explains Taipei Housing Prices?](Team14_Merged.pdf) or edit [the merged source](Team14_Merged.qmd). This folder contains the revised report. The earlier report in the parent directory covers the rooftop comparison.
+Read [What Explains Taipei Housing Prices?](Team14_Merged.pdf) or edit [the merged source](Team14_Merged.qmd).
 
 ## Reproduce the results
 
@@ -32,5 +32,3 @@ Use A4 landscape, single-sided, actual size (100%) and one PDF page per sheet. A
 - [Borderless version](Team14_A4_8_Borderless.pdf) requires edge-to-edge printing. Disable automatic enlargement. The assembled sheets span 594 × 840 mm, cropping half a millimetre from each outer horizontal edge of A1.
 
 Run `python final_project/report/housing/build_poster.py` with WeasyPrint to regenerate the HTML and A1 PDF, then `python final_project/report/housing/tile_poster.py` with PyMuPDF to regenerate both print sets. The charts read the archived contrasts. Check text and table values manually if the analysis changes.
-
-The [15-page](drafts/15-page/report.pdf) and [16-page](drafts/16-page/Taipei_Housing_Report.pdf) reports are archived drafts. Use [Team14_Merged.pdf](Team14_Merged.pdf) for the final report.

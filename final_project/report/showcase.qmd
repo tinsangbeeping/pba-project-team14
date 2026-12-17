@@ -30,7 +30,7 @@ For a 30-ping top-floor walk-up, the two features have a similar association wit
 :::: {.chartside}
 ### How the equivalent distance changes with home size
 
-![](figures/distance.png){fig-alt="Two model estimates at 20, 30 and 40 ping with 95 percent intervals."}
+![](housing/figures/distance.png){fig-alt="Two model estimates at 20, 30 and 40 ping with 95 percent intervals."}
 
 ::: {.summary}
 **30 ping ≈ 99 m².** The two models give 345 m and 292 m. They disagree more for smaller and larger homes.

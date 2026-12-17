@@ -6,23 +6,17 @@
 
 The final analysis compares 55,975 Taipei transactions at 27,455 addresses. Waste access, management and extension disclosures together reduce held-out RMSE by 1.12% beyond conventional characteristics. The local waste-access association varies by building type.
 
----
+## Reproduce the findings
 
-## Earlier project material
+Open [the RStudio guide](final_project/report/PBA.md) for setup. The [code walkthrough](final_project/report/WALKTHROUGH.md) maps results to report pages. See the [data sources and preparation steps](final_project/README.md) and [model comparison](final_project/UNIFIED.md).
 
-The original links below refer to earlier work on rooftop extensions and MRT access.
-
-# How much closer to the MRT is a rooftop extension worth?
-
-**Taipei housing • NTHU ISS4066 • Team 14 • Four contributors**
-
-[Read the report](final_project/report/report.pdf) · [View the A1 poster](final_project/poster/Team14_A1.pdf) · [Print eight A4 sheets](final_project/poster/Team14_8xA4.pdf) · [Edit the poster](final_project/poster/Team14_A1.pptx)
+## Additional comparison of space and transit
 
 Imagine two similar top-floor walk-ups in Taipei. Both have 30 坪 of recorded floor area, roughly 99 square metres. One sale mentions a rooftop extension (頂樓加蓋). How much closer to an MRT entrance would the other apartment need to be for the two to have similar predicted prices per recorded 坪?
 
 **About 300 metres.** Our main model estimates 345 metres. Letting building types have their own price relationships brings that estimate down to 292 metres. The answer changes substantially with apartment size.
 
-![At 20, 30 and 40 ping, the main estimates fall from 793 to 345 to 28 metres. Alternative model estimates are shown in orange.](final_project/report/figures/distance.png)
+![At 20, 30 and 40 ping, the main estimates fall from 793 to 345 to 28 metres. Alternative model estimates are shown in orange.](final_project/report/housing/figures/distance.png)
 
 | Recorded area | Adjusted price difference | Equivalent MRT proximity | 95% interval |
 |---|---:|---:|---:|
@@ -54,6 +48,6 @@ To refit all five models and check the disclosure medians in base R, open `pba-p
 source("final_project/report/pba.R", encoding = "UTF-8")
 ```
 
-[Run in RStudio](final_project/report/PBA.md) · [Match code to results](final_project/report/WALKTHROUGH.md) · [Rendering and four-person rehearsal](final_project/report/README.md) · [Quarto source](final_project/report/report.qmd) · [42 estimates](final_project/report/figures/estimates_R.csv) · [Data preparation and sources](final_project/README.md)
+[Run in RStudio](final_project/report/PBA.md) · [Match code to results](final_project/report/WALKTHROUGH.md) · [Report and showcase](final_project/report/README.md) · [Quarto source](final_project/report/housing/Team14_Merged.qmd) · [42 estimates](final_project/report/figures/estimates_R.csv) · [Data preparation and sources](final_project/README.md)
 
 ChatGPT and Codex assisted with framing, source searches, data processing, modelling, interpretation, writing, graphics and presentation preparation. See the report for limitations and references.

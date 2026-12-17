@@ -11,16 +11,17 @@ local({
       if (length(x)==1L && is.null(attr(x,"status"))) x else NA_character_
     }
     head_id <- rev("HEAD")
-    remote_id <- rev("refs/remotes/origin/main")
+    remote_id <- rev("refs/remotes/origin/team14-merged-report")
     if (is.na(head_id) || is.na(remote_id) || head_id != remote_id) {
-      message("GIT: HEAD and cached origin/main do not match or are unavailable. Check git status -sb.")
-    } else message("GIT: HEAD matches cached origin/main at ", substr(head_id,1,10))
+      message("GIT: HEAD and cached origin/team14-merged-report do not match or are unavailable. Check git status -sb.")
+    } else message("GIT: HEAD matches cached origin/team14-merged-report at ", substr(head_id,1,10))
   } else message("GIT: unavailable in R. Check the Git tab or RStudio Terminal.")
   needed <- c("output/garbage_sales.csv.gz","output/door_folds.txt","output/unified_models.csv",
               "output/unified_folds.csv","output/equivalents.csv","output/unified_residuals.csv",
               "report/figures/door_draws.csv","report/pba.R","report/check_se.R",
-              "report/report.pdf","report/showcase.pdf","report/report.qmd","report/showcase.qmd",
-              "poster/Team14_A1.pdf","poster/Team14_8xA4.pdf","poster/Team14_A1.pptx")
+              "report/housing/Team14_Merged.pdf","report/showcase.pdf","report/housing/Team14_Merged.qmd","report/showcase.qmd",
+              "report/housing/Team14_Poster_A1.pdf","report/housing/Team14_A4_8_Trim.pdf",
+              "report/housing/Team14_A4_8_Borderless.pdf","report/housing/compare.py","report/housing/compare.R")
   missing <- needed[!file.exists(file.path("final_project",needed))]
   if(length(missing)) stop("Missing project files: ",paste(missing,collapse=", "))
   message("FILES: data, code, report and poster found.")
@@ -73,14 +74,15 @@ local({
       src <- file.path("final_project",grep("^output/",needed,value=TRUE))
       stopifnot(all(file.copy(src,file.path(tmp,"output"))))
       setwd(file.path(tmp,"report"))
-      for(name in c("report","showcase")) {
+      name <- "showcase"
+      {
         html <- paste0(name,".html")
         if(file.exists(html)) unlink(html)
         message("Rendering ",name,".qmd in a temporary copy...")
         status <- system2(q,c("render",paste0(name,".qmd"),"--to","html","--quiet"))
         if(status!=0 || !file.exists(html) || file.size(html)<1000) stop("Check ",name,".qmd and Quarto output.")
       }
-      message("RENDER PASS: report.qmd and showcase.qmd.")
+      message("RENDER PASS: showcase.qmd.")
     }
     tryCatch(test_render(),error=function(e) message("RENDER PENDING: ",conditionMessage(e)))
   }
