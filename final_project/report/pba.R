@@ -20,7 +20,7 @@ print(round(medians,2))
 if(interactive()){
   matplot(1:5,medians,type="b",pch=c(1,16),col=c("#B44B25","#007567"),
           xaxt="n",xlab="Recorded area (ping)",ylab="Median price (NT$10,000 per ping)")
-  axis(1,1:5,levels(w$size_band))
+  graphics::axis(1,1:5,levels(w$size_band))
   legend("topright",colnames(medians),pch=c(1,16),col=c("#B44B25","#007567"),bty="n")
 }
 # 2. Walk-ups are the reference group. Distances increase by 1 per 100 m closer.
