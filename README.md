@@ -1,8 +1,14 @@
-# Beyond location · What explains Taipei housing prices?
+# Beyond Location: Taipei Housing Prices
+
+*Do everyday services and additional space help explain prices?*
 
 **Team 14 · NTHU ISS4066 · Programming for Business Analytics**
 
-[Full report](final_project/report/housing/Team14_Merged.pdf) · [Landscape A1 poster](final_project/report/housing/Team14_Landscape_A1.pdf) · [Eight A4 panels](final_project/report/housing/Team14_8xA4.pdf) · [Screen presentation](final_project/report/showcase.pdf) · [Code and evidence](final_project/report/housing/TRACE.md)
+[**Open the current report on main**](https://github.com/tinsangbeeping/pba-project-team14/blob/main/final_project/report/housing/Team14_Merged.pdf) · [Editable QMD](final_project/report/housing/Team14_Merged.qmd)
+
+Pages 1–16 retain the imported paper in full. The supplemental analyses follow on pages 17–18. Use [main](https://github.com/tinsangbeeping/pba-project-team14/tree/main) for the report and [team14-merged-report](https://github.com/tinsangbeeping/pba-project-team14/tree/team14-merged-report) for the eight-panel poster. The older final-project-preparation branch preserves the earlier analysis.
+
+[Landscape A1 poster](final_project/report/housing/Team14_Landscape_A1.pdf) · [Eight A4 panels](final_project/report/housing/Team14_8xA4.pdf) · [Screen presentation](final_project/report/showcase.pdf) · [Code and evidence](final_project/report/housing/TRACE.md)
 
 Two apartments can be the same distance from the MRT, yet their residents may have very different evenings. One household can leave rubbish in a shared room. Another must meet a truck after work. Do public collection locations, building management and records of additional space tell us anything about prices once we know the usual housing characteristics?
 
@@ -40,6 +46,6 @@ We found insufficient evidence that management registration changes the waste-ac
 
 We combined Ministry of the Interior sales with Taipei City address and service data across 12 districts from 2021 Q1 to 2026 Q3. Coverage in 2026 is incomplete. Straight-line distances may miss road barriers or historical changes in service locations. Sales reveal associations, while a buyer survey could establish which features people considered.
 
-A secondary illustration on page 15 puts a 30-ping walk-up’s rooftop disclosure gap in familiar units. The fitted 4.94% difference corresponds to about 345 metres of MRT proximity in M5. It does not measure how far anyone would walk.
+A secondary illustration on page 14 puts a 30-ping walk-up’s rooftop disclosure gap in familiar units. The fitted 4.94% difference corresponds to about 345 metres of MRT proximity in M5. It does not measure how far anyone would walk.
 
 [Reproduce the analysis](final_project/README.md) · [Report source](final_project/report/housing/Team14_Merged.qmd) · [Verification](final_project/report/housing/VERIFICATION.md) · [AI disclosure](final_project/report/housing/AI_USE.md) · [Team Q&A](final_project/report/housing/QA.md)

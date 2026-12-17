@@ -10,12 +10,12 @@ source("final_project/report/pba.R", encoding = "UTF-8")
 
 | Evidence | Final report pages | What to explain |
 |---|---|---|
-| `nrow(d)`, `G`, `counts`, `medians` | 4–5, 13 | How the sample narrows to 55,975 sales, including 4,555 top-floor walk-ups |
+| `nrow(d)`, `G`, `counts`, `medians` | 4–5, 12 | How the sample narrows to 55,975 sales, including 4,555 top-floor walk-ups |
 | `formula(M5)`, `models` | 6–8 | Why the building-type gap shrinks |
-| [Comparison code](housing/compare.py), [gains](housing/gains.csv) | 9–10 | Why RMSE falls by 1.12% |
-| [Grid estimates](../output/unified_effects.csv), [grid test](../output/unified_tests.csv), [management test](housing/tests.csv) | 11–12 | How neighbourhood controls and management change the comparison |
-| [Clustered errors](check_se.R), [diagnostics](checks.R) | 13–14 | What the fitted coefficients and prediction errors mean |
-| `headline`, [bootstrap](bootstrap.R) | 15, 18 | How 4.94% translates to 345 m and how uncertainty is measured |
+| [Comparison code](housing/compare.py), [gains](housing/gains.csv) | 9, 17 | Why RMSE falls by 1.12% |
+| [Grid estimates](../output/unified_effects.csv), [grid test](../output/unified_tests.csv), [management test](housing/tests.csv) | 10–11, 17 | How neighbourhood controls and management change the comparison |
+| [Clustered errors](check_se.R), [diagnostics](checks.R) | 12–13 | What the fitted coefficients and prediction errors mean |
+| `headline`, [bootstrap](bootstrap.R) | 14, 18 | How 4.94% translates to 345 m and how uncertainty is measured |
 
 ## Lines 3–10 • What is an observation?
 

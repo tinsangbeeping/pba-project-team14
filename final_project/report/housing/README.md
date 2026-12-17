@@ -1,8 +1,10 @@
 # Team 14 · Beyond Location
 
-Read [What Explains Taipei Housing Prices?](Team14_Merged.pdf) or edit [the merged source](Team14_Merged.qmd).
+Read [Beyond Location: Taipei Housing Prices](Team14_Merged.pdf) or edit [the merged source](Team14_Merged.qmd).
 
 [Evidence by page](TRACE.md) · [Digital showcase](../showcase.pdf) · [Four speaking roles](QA.md) · [AI use](AI_USE.md)
+
+The original 16 pages are unchanged. The two appendices on pages 17–18 follow the original references. The print panels predate the restored pagination. For panel 03 use page 9, for panel 04 use pages 10 and 17, for panel 06 use pages 6–9 and 17, and for panel 07 use pages 11 and 14.
 
 ## Print the eight independent panels
 

@@ -26,15 +26,15 @@ format:
 <div class="cols"><div class="wide"><table><tr><th>Model</th><th>Adj. R²</th><th>RMSE</th></tr><tr><td>Conventional</td><td>0.6355</td><td>17.7301</td></tr><tr><td>+ Services</td><td>0.6455</td><td>17.5578</td></tr><tr><td>+ Extensions (M5)</td><td>0.6484</td><td>17.5318</td></tr></table>
 <p class="fine">Adjusted R² uses log price. RMSE uses NT$10,000 per ping. We kept sales at the same address together in five folds, repeated five times.</p></div>
 <div><strong>NT$1,983</strong><p>less RMSE per ping. The paired 95% interval runs from NT$1,195 to NT$2,781.</p><p>Services contribute 87% of the gain in this order. MRT access and top-floor position are already in the baseline.</p></div></div>
-<footer>2,000 paired resamples of fixed validation losses · Report pp. 9–10</footer></div>
+<footer>2,000 paired resamples of fixed validation losses · Report pp. 9, 17</footer></div>
 <div class="slide">
 <header>04　 /　 NEIGHBOURHOOD COMPARISON</header><h1>Does a nearby stop imply a lower price?</h1>
 <div class="cols"><div class="wide"><img src="housing/figures/local_services.png" alt="Distance contrasts with district and grid controls"><p class="fine">100 m closer, or management present versus absent. Lines show 95% intervals.</p></div>
 <div><h2>Look within 250 m cells</h2><p>For walk-ups the evening-stop estimate shifts from −5.66% to +0.18%. The local high-rise estimate stays negative at −2.49%.</p><p>Nearby homes can share traffic and other street conditions that a district comparison misses.</p></div></div>
-<footer>Evening slopes differ by building type within cells · Joint p &lt; 0.001 · Report p. 11</footer></div>
+<footer>Evening slopes differ by building type within cells · Joint p &lt; 0.001 · Report pp. 10, 17</footer></div>
 <div class="slide">
 <header>05　 /　 IMPLICATIONS AND QUESTIONS</header><h1>Check how the building handles waste.</h1>
 <div class="cols"><div><h2>Can management substitute for a public stop?</h2><p>The test of two management interactions was inconclusive (p = 0.176). Only 430 high-rise sales lacked registered management.</p><p>Registration cannot tell us whether residents have a shared disposal room.</p></div>
 <div><h2>What would we verify next?</h2><p>Check collection rooms, hours and walking routes. Ask buyers which features they considered.</p><p>Waste access helps prediction, but the data give little support for a single citywide discount.</p></div></div>
-<footer>Team 14 · Observational estimates · Report pp. 12 and 16 · AI assistance documented in the repository</footer></div>
+<footer>Team 14 · Observational estimates · Report pp. 11 and 15 · AI assistance documented in the repository</footer></div>
 ```
