@@ -25,7 +25,7 @@ Start with the top row, then use the matching lower panels for follow-up questio
 
 **What does 345 m mean?** At 30 ping, divide the M5 disclosure coefficient 0.048235 by the MRT coefficient 0.013972 and multiply by 100. A second model gives 292 m. Both compare fitted prices. Neither measures a buyer’s walking tolerance.
 
-**What did you actually reproduce?** See [verification](VERIFICATION.md). R and Python agree on model metrics and joint tests. The survey of buyer decisions was never conducted, and grid results depend on archived coordinates.
+**What did you actually reproduce?** See [verification](../report/housing/TRACE.md#verification). R and Python agree on model metrics and joint tests. The survey of buyer decisions was never conducted, and refitting the grid requires local coordinates.
 
 **Why are there 999 and 2,000 draws?** The first refits M5 by address for a ratio interval. The second reweights fixed held-out losses for the paired change in RMSE.
 

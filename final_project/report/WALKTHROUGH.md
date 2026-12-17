@@ -96,7 +96,7 @@ quantile(draws$metres,c(.025,.975))
 
 For otherwise comparable 30-ping walk-ups, a disclosure is associated with a 4.94% higher fitted price per recorded ping. A 100 m improvement in straight-line proximity has a fitted log difference of 0.013972. Equate the two log differences to get 345 m. Ratios of rounded percentage effects give a different answer.
 
-[analysis.R](analysis.R) computes the 255–439 m Fieller interval using uncertainty in both coefficients and their covariance. [bootstrap.R](bootstrap.R) resamples addresses with replacement and refits M5 999 times. Lines 79–81 read those draws and take their 2.5th and 97.5th percentiles, 257–434 m. See [the R guide](PBA.md) for a full refresh. The alternative model gives 292 m. Changing assumptions and resampling observations address different sources of uncertainty.
+[analysis.R](analysis.R) computes the 255–439 m Fieller interval using uncertainty in both coefficients and their covariance. [bootstrap.R](bootstrap.R) resamples addresses with replacement and refits M5 999 times. Lines 79–81 read those draws and take their 2.5th and 97.5th percentiles, 257–434 m. See [the R guide](README.md) for a full refresh. The alternative model gives 292 m. Changing assumptions and resampling observations address different sources of uncertainty.
 
 **Closing answer.** Both fitted models suggest a smaller disclosure premium for larger homes. At 40 ping the main interval includes zero, so its sign is uncertain. The records lack actual additional area, walking routes and individual choices. They cannot establish causal willingness to walk.
 

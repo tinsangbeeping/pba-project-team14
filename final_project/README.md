@@ -1,12 +1,12 @@
 # Beyond Location · Team 14
 
-[Final report, 18 pages](report/housing/Team14_Merged.pdf) · [Report source](report/housing/Team14_Merged.qmd) · [Analysis and printing](report/housing/README.md)
+[Final report, 18 pages](report/housing/Team14_Merged.pdf) · [Report source](report/housing/Team14_Merged.qmd) · [Analysis and printing](report/README.md)
 
 [A1 poster](https://github.com/tinsangbeeping/pba-project-team14/blob/team14-merged-report/final_project/report/housing/Team14_Landscape_A1.pdf) · [Eight portrait A4 panels](https://github.com/tinsangbeeping/pba-project-team14/blob/team14-merged-report/final_project/report/housing/Team14_8xA4.pdf)
 
 The final analysis compares 55,975 Taipei transactions at 27,455 addresses. Waste access, management and extension disclosures together reduce held-out RMSE by 1.12% beyond conventional characteristics. The local waste-access association varies by building type.
 
-[Digital showcase](report/showcase.pdf) · [Evidence by page](report/housing/TRACE.md) · [R and Python checks](report/housing/VERIFICATION.md) · [Rehearsal](report/housing/QA.md)
+[Digital showcase](report/showcase.pdf) · [Evidence by page](report/housing/TRACE.md) · [R and Python checks](report/housing/TRACE.md#verification) · [Rehearsal](presentation/QA.md)
 
 ## Start in RStudio
 
@@ -16,7 +16,7 @@ Open `pba-project-team14.Rproj` and run the following from the repository root.
 source("final_project/report/housing/compare.R", encoding = "UTF-8")
 ```
 
-This sources pba.R, checks the conventional, services and M6 comparisons and refits M1–M5 in base R using 55,975 sales at 27,455 addresses. The script reads the cleaned data and saved address partitions directly. See the [RStudio guide](report/PBA.md) for setup and the [walkthrough](report/WALKTHROUGH.md) to match the output to the paper and poster.
+This sources pba.R, checks the conventional, services and M6 comparisons and refits M1–M5 in base R using 55,975 sales at 27,455 addresses. The script reads the cleaned data and saved address partitions directly. See the [RStudio guide](report/README.md) for setup and the [walkthrough](report/WALKTHROUGH.md) to match the output to the paper and poster.
 
 ## Follow the evidence
 
@@ -35,7 +35,7 @@ model_data <- subset(sales, common_sample)
 
 ## Regenerate the original Python benchmarks
 
-Run `source("final_project/setup_python.R", encoding = "UTF-8")` in the RStudio Console from the repository root to install dependencies in a local environment and test steps 17 and 18 on a temporary copy. See the [Windows setup and checks](report/PBA.md#optional-python-check-in-the-rstudio-console).
+Run `source("final_project/setup_python.R", encoding = "UTF-8")` in the RStudio Console from the repository root to install dependencies in a local environment and test steps 17 and 18 on a temporary copy. See the [Windows setup and checks](report/README.md#optional-python-check-in-the-rstudio-console).
 
 Running the numbered scripts directly writes to the project output folder. Use the project environment and run 17 before 18 when intentionally updating benchmarks. The optional grid check requires local step 10 data.
 

@@ -48,4 +48,4 @@ We combined Ministry of the Interior sales with Taipei City address and service 
 
 A secondary illustration on page 14 puts a 30-ping walk-up’s rooftop disclosure gap in familiar units. The fitted 4.94% difference corresponds to about 345 metres of MRT proximity in M5. It does not measure how far anyone would walk.
 
-[Reproduce the analysis](final_project/README.md) · [Report source](final_project/report/housing/Team14_Merged.qmd) · [Verification](final_project/report/housing/VERIFICATION.md) · [AI disclosure](final_project/report/housing/AI_USE.md) · [Team Q&A](final_project/report/housing/QA.md)
+[Reproduce the analysis](final_project/README.md) · [Report source](final_project/report/housing/Team14_Merged.qmd) · [Verification](final_project/report/housing/TRACE.md#verification) · [AI disclosure](final_project/report/housing/AI_USE.md) · [Team Q&A](final_project/presentation/QA.md)

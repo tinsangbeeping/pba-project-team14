@@ -1,8 +1,10 @@
 # Team 14 · Evidence behind the merged paper
 
-[Read the 18-page report](Team14_Merged.pdf) · [Editable source](Team14_Merged.qmd) · [Build instructions](README.md)
+[Read the 18-page report](Team14_Merged.pdf) · [Editable source](Team14_Merged.qmd) · [Build instructions](../README.md#build-the-pdf)
 
 Pages 1–16 reproduce the imported report, including its title, subtitle, original contents, page order and disclosure. Appendix A on page 17 adds a summary, Table 7A and the grid joint test. Appendix B on page 18 explains the distance interval. Both appendices use existing estimates. The original contents list covers the original paper.
+
+[Verification](#verification) · [Run the analysis](../README.md)
 
 ## Version history
 
@@ -28,3 +30,48 @@ Pages 1–16 reproduce the imported report, including its title, subtitle, origi
 The paired bootstrap uses 2,000 resamples of fixed validation losses. The distance interval uses 999 full M5 refits. Figures 1–2 use [report_figures.py](report_figures.py). Figures 3–5 use [inspect.R](../inspect.R) and its source scripts. Report prose and tables are snapshots. Reconcile them manually after an input change.
 
 Exact coordinates are excluded from the shared data. The neighbourhood results can be checked against saved rows but cannot be refitted from the shared table alone. Run step 17 in a temporary copy if local coordinates are absent, to preserve the archived grid rows.
+
+## Verification
+
+Replication record for 17 December 2026, using [main at 3058afc](https://github.com/tinsangbeeping/pba-project-team14/tree/3058afc).
+
+The base-R and Python checks were run on Debian 13 with R 4.5.0, using the shared 55,975 transactions, 27,455 addresses and the same five repeated address partitions. These are computational checks. They do not establish causal effects or independent student review.
+
+### R checks
+
+From the project root, run these commands in one R session.
+
+```r
+source("final_project/report/housing/compare.R", encoding="UTF-8")
+source("final_project/report/check_se.R", encoding="UTF-8")
+```
+
+The first call refits the original M1–M5 through pba.R, then verifies the regrouped specifications below. Adjusted R², RMSE and MAE matched the saved Python columns within 0.00001. All four paired RMSE point differences passed the same tolerance.
+
+| Model | Adjusted R² | RMSE | MAE |
+|---|---:|---:|---:|
+| Conventional | 0.635538 | 17.73014 | 12.29125 |
+| Services | 0.645550 | 17.55779 | 12.17307 |
+| M5 | 0.648405 | 17.53185 | 12.13929 |
+| M6 | 0.648491 | 17.52868 | 12.13732 |
+
+| Address-clustered joint test | Numerator df | F | p |
+|---|---:|---:|---:|
+| All additional M5 terms | 11 | 60.5127 | <0.001 |
+| Services conditional on extensions | 5 | 84.5500 | <0.001 |
+| Extensions conditional on services | 6 | 43.7424 | <0.001 |
+| Management interactions in M6 | 2 | 1.7400 | 0.17554 |
+
+Denominator df = 27,454. Tests use the same terms, sample and finite-sample correction as [compare.py](compare.py). [check_se.R](../check_se.R) independently reproduced three clustered standard errors via residualized predictors within 1e-9. [inspect.R](../inspect.R) reproduced the saved coefficient, median, leverage and 42 distance estimate rows in an isolated copy.
+
+### Python checks
+
+Run `python final_project/report/housing/verify_results.py` from the project root with the analysis dependencies. It uses a temporary directory so that a fresh step 17 cannot overwrite the archived geographic rows. All five comparison output tables and seven non-grid step 17 tables matched the stored data. The bootstrap in [compare.py](compare.py) recomputed the 2,000 paired draws. R checked the point differences and reads those percentile intervals.
+
+### Full rebuild in a temporary copy
+
+The separate R run of [bootstrap.R](../bootstrap.R) reproduced all 999 saved draws byte for byte. The 2.5th and 97.5th percentiles were 256.87 m and 433.85 m.
+
+For the geographic check, five of the six city resources matched the recorded hashes. The current waste schedule contained one malformed latitude. Removing the surrounding space and trailing comma from that field in a temporary copy allowed steps 08–18 to run. Compared with the shared file, three nearest-stop distances and 42 counts of stops within 300 m changed. The evening distances, common sample and reported model results were unchanged. The shared data and the original scripts were left intact.
+
+Step 17 with reconstructed coordinates and the shared sales reproduced the seven unified tables, including the 250 m grid rows. The joint test for evening distance by building type gave F(2, 27454) = 8.8542 and p = 0.000143. The standard quick check skips these rows because the public table omits precise coordinates.

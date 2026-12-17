@@ -37,7 +37,7 @@ local({
       }
     }
   }
-  if(!valid(python)) stop("Need a working 64-bit Python 3.11-3.13. See final_project/report/PBA.md for the Windows fallback.")
+  if(!valid(python)) stop("Need a working 64-bit Python 3.11-3.13. See final_project/report/README.md for the Windows fallback.")
   run(python,"--version")
   run(python,c("-m","pip","install","--disable-pip-version-check","--only-binary=:all:","-r","final_project/requirements.txt"))
   run(python,c("-m","pip","check"))
