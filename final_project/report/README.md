@@ -1,4 +1,4 @@
-# Beyond Location · Taipei Housing Prices
+# The Value of Space and Accessibility in Taipei’s Housing Market
 
 [18-page report](housing/Team14_Merged.pdf) · [Editable source](housing/Team14_Merged.qmd) · [Code walkthrough](WALKTHROUGH.md) · [Evidence by page](housing/TRACE.md) · [Verification](housing/TRACE.md#verification) · [AI disclosure](housing/AI_USE.md)
 
@@ -13,7 +13,7 @@ source("final_project/report/check_se.R", encoding = "UTF-8")
 
 The first command runs [pba.R](pba.R) and checks the comparisons on pages 8–11. The second verifies clustered standard errors. The analysis covers 55,975 sales at 27,455 addresses. Adding services and extensions reduced prediction RMSE by 1.12% relative to the conventional model.
 
-[First setup](#first-setup-or-refresh) · [Inspect R objects](#inspect-one-step-at-a-time) · [Python checks](#optional-python-check-in-the-rstudio-console) · [Trace the data](#trace-the-input) · [Build the PDF](#build-the-pdf) · [Print panels](#print-the-eight-independent-panels) · [Showcase](#digital-showcase)
+[First setup](#first-setup-or-refresh) · [Inspect R objects](#inspect-one-step-at-a-time) · [Python checks](#optional-python-check-in-the-rstudio-console) · [Trace the data](#trace-the-input) · [Build the PDF](#build-the-pdf) · [Print poster](#print-the-research-poster) · [Showcase](#digital-showcase)
 
 ## First setup or refresh
 
@@ -145,23 +145,15 @@ The PDF uses the stored figures and fixed table values. Reconcile these with the
 
 Run `python print.py` from this folder with Pandoc, WeasyPrint and Lato installed. This renders the five 16:9 pages using the stored figures. For HTML, run `quarto render showcase.qmd`. To refresh the statistical diagnostics, run `source("final_project/report/inspect.R", encoding="UTF-8")` from the repository root.
 
-## Print the eight independent panels
+## Print the research poster
 
-The original 16 pages are unchanged. The two appendices on pages 17–18 follow the original references. The print panels predate the restored pagination. For panel 03 use page 9, for panel 04 use pages 10 and 17, for panel 06 use pages 6–9 and 17, and for panel 07 use pages 11 and 14.
+All current poster files are on main, aligned with the 18-page final report.
 
-[Landscape A1](https://github.com/tinsangbeeping/pba-project-team14/blob/team14-merged-report/final_project/report/housing/Team14_Landscape_A1.pdf) · [Eight portrait A4 pages](https://github.com/tinsangbeeping/pba-project-team14/blob/team14-merged-report/final_project/report/housing/Team14_8xA4.pdf) · [Editable generator](https://github.com/tinsangbeeping/pba-project-team14/blob/team14-merged-report/final_project/report/housing/build_panels.py) · [HTML preview](https://github.com/tinsangbeeping/pba-project-team14/blob/team14-merged-report/final_project/report/housing/Panels.html)
+- [Full landscape A1 PDF](housing/Team14_Poster_A1.pdf) (841 × 594 mm).
+- [Editable poster HTML](housing/Team14_Poster_A1.html).
+- [Eight A4 sheets (trim)](housing/Team14_A4_8_Trim.pdf) for ordinary printers, with crop marks and page numbers. Print single-sided at 100%, portrait orientation, one page per sheet. Trim to the marks and arrange pages 1–4 above 5–8. The assembled poster is approximately 800 × 565 mm (95.1% of A1).
+- [Eight A4 sheets (borderless)](housing/Team14_A4_8_Borderless.pdf) for true edge-to-edge printing. Print at 100%, with automatic enlargement disabled; arrange 4 columns by 2 rows. The assembled artwork is approximately 840 × 593 mm.
 
-Use one portrait A4 sheet per page, single-sided at 100%. Put 01–04 left to right above 05–08. All text fits within each panel. The sheets together span 840 × 594 mm. The A1 PDF adds 0.5 mm on each side. A non-borderless printer may leave white borders around the dark panels.
+Run `python final_project/report/housing/build_poster.py` with WeasyPrint and PyMuPDF to regenerate the A1 PDF and both eight-sheet layouts from the editable HTML. This replaces the redundant earlier tiling script. The charts and text are snapshots of report estimates; reconcile them against the [evidence map](housing/TRACE.md) after changing the analysis.
 
-On the `team14-merged-report` branch run `python final_project/report/housing/build_panels.py` with WeasyPrint, PyMuPDF, ReportLab and the Lato font. The charts read unified_effects.csv. The model table uses models.csv. The paired headline comes from gains.csv. Check fixed text against the [evidence map](housing/TRACE.md) before rebuilding after data changes. Both QR codes point to the presentation branch.
-
-## Earlier portrait layout
-
-[Full A1 PDF](housing/Team14_Poster_A1.pdf) · [Editable HTML](housing/Team14_Poster_A1.html)
-
-Use A4 landscape, single-sided, actual size (100%) and one PDF page per sheet. Assemble two columns and four rows, numbered left to right from the top.
-
-- [Trim version](housing/Team14_A4_8_Trim.pdf) suits ordinary printers. Trim to the corner marks. The assembled version is 91% of A1 in each dimension.
-- [Borderless version](housing/Team14_A4_8_Borderless.pdf) requires edge-to-edge printing. Disable automatic enlargement. The assembled sheets span 594 × 840 mm, cropping half a millimetre from each outer horizontal edge of A1.
-
-Run `python final_project/report/housing/build_poster.py` with WeasyPrint to regenerate the HTML and A1 PDF, then `python final_project/report/housing/tile_poster.py` with PyMuPDF to regenerate both print sets. The charts read the archived contrasts. Check text and table values manually if the analysis changes.
+For the earlier poster design, use Git history or the archived team14-merged-report branch rather than the current main files.
