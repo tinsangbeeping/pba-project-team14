@@ -20,8 +20,8 @@ local({
               "output/unified_folds.csv","output/equivalents.csv","output/unified_residuals.csv",
               "report/figures/door_draws.csv","report/pba.R","report/check_se.R",
               "report/housing/Team14_Merged.pdf","report/showcase.pdf","report/housing/Team14_Merged.qmd","report/showcase.qmd",
-              "report/housing/Team14_Poster_A1.pdf","report/housing/Team14_A4_8_Trim.pdf",
-              "report/housing/Team14_A4_8_Borderless.pdf","report/housing/compare.py","report/housing/compare.R")
+              "report/housing/Team14_Landscape_A1.pdf","report/housing/Team14_8xA4.pdf",
+              "report/housing/TRACE.md","report/housing/compare.py","report/housing/compare.R")
   missing <- needed[!file.exists(file.path("final_project",needed))]
   if(length(missing)) stop("Missing project files: ",paste(missing,collapse=", "))
   message("FILES: data, code, report and poster found.")

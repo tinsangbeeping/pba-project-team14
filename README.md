@@ -1,53 +1,45 @@
-# Beyond Location · Team 14
+# Beyond location · What explains Taipei housing prices?
 
-[Final report, 18 pages](final_project/report/housing/Team14_Merged.pdf) · [Report source](final_project/report/housing/Team14_Merged.qmd) · [Analysis and printing](final_project/report/housing/README.md)
+**Team 14 · NTHU ISS4066 · Programming for Business Analytics**
 
-[A1 poster](final_project/report/housing/Team14_Poster_A1.pdf) · [Eight A4 sheets with trim marks](final_project/report/housing/Team14_A4_8_Trim.pdf) · [Eight borderless A4 sheets](final_project/report/housing/Team14_A4_8_Borderless.pdf)
+[Full report](final_project/report/housing/Team14_Merged.pdf) · [Landscape A1 poster](final_project/report/housing/Team14_Landscape_A1.pdf) · [Eight A4 panels](final_project/report/housing/Team14_8xA4.pdf) · [Screen presentation](final_project/report/showcase.pdf) · [Code and evidence](final_project/report/housing/TRACE.md)
 
-The final analysis compares 55,975 Taipei transactions at 27,455 addresses. Waste access, management and extension disclosures together reduce held-out RMSE by 1.12% beyond conventional characteristics. The local waste-access association varies by building type.
+Two apartments can be the same distance from the MRT, yet their residents may have very different evenings. One household can leave rubbish in a shared room. Another must meet a truck after work. Do public collection locations, building management and records of additional space tell us anything about prices once we know the usual housing characteristics?
 
-## Reproduce the findings
+**They improve predictions modestly.** Across 55,975 Taipei sales at 27,455 addresses, adding these records reduced prediction error by **1.12%**. The most revealing result was how much the association with the nearest evening stop changed when we compared homes on nearby streets.
 
-Open [the RStudio guide](final_project/report/PBA.md) for setup. The [code walkthrough](final_project/report/WALKTHROUGH.md) maps results to report pages. See the [data sources and preparation steps](final_project/README.md) and [model comparison](final_project/UNIFIED.md).
+## Why start with building type?
 
-## Additional comparison of space and transit
+In a simple comparison, high-rises sold for 44.65% more per ping than walk-ups. After accounting for area, age, relative floor, district and sale quarter, that gap fell to 9.65%. The homes we were comparing differed in several ways at once.
 
-Imagine two similar top-floor walk-ups in Taipei. Both have 30 坪 of recorded floor area, roughly 99 square metres. One sale mentions a rooftop extension (頂樓加蓋). How much closer to an MRT entrance would the other apartment need to be for the two to have similar predicted prices per recorded 坪?
+![High-rise and mid-rise gaps narrow after adjustment. Lines show 95% address-clustered intervals.](final_project/report/housing/figures/building_gaps.png)
 
-**About 300 metres.** Our main model estimates 345 metres. Letting building types have their own price relationships brings that estimate down to 292 metres. The answer changes substantially with apartment size.
+## How much does the extra information help?
 
-![At 20, 30 and 40 ping, the main estimates fall from 793 to 345 to 28 metres. Alternative model estimates are shown in orange.](final_project/report/housing/figures/distance.png)
+We included MRT proximity and top-floor position in our baseline before adding waste access, management registration and extension disclosures. We fit linear models of log price per ping and evaluated predictions in the original price units. We held entire addresses out together, repeating five-fold validation five times.
 
-| Recorded area | Adjusted price difference | Equivalent MRT proximity | 95% interval |
-|---|---:|---:|---:|
-| 20 坪 | +11.71% | 793 m | 658 to 935 m |
-| 30 坪 | +4.94% | 345 m | 255 to 439 m |
-| 40 坪 | +0.39% | 28 m | −98 to 154 m |
+| Model | Adjusted R² on log price | RMSE in NT$ per ping |
+|---|---:|---:|
+| Conventional baseline | 0.6355 | 177,301 |
+| Add waste access and management | 0.6455 | 175,578 |
+| Add extension records and interactions (M5) | 0.6484 | 175,318 |
 
-Each row is a model comparison for top-floor walk-ups. At 40 坪 the interval includes zero, so even the direction is uncertain. Distances are straight lines to entrances. A 345-metre improvement is only physically possible when the starting distance is at least that large.
+The reduction in root mean squared error was **NT$1,983 per ping**. A paired bootstrap of saved prediction errors gave a 95% interval of NT$1,195–2,781. This measures how much prediction improved. Buyers did not necessarily pay that amount for a service.
 
-## Why size changes the story
+Removing waste access from M5 raised error by NT$1,729 per ping. Removing management alone changed it by just −NT$5, with an interval spanning zero. The groups share information, so these changes cannot be added.
 
-Extra usable space could matter more in a small apartment. There is also a measurement issue. If buyers pay for space missing from the recorded area, the price per recorded 坪 rises mechanically. We observe neither the actual extension area nor individual buyer preferences. The sale remarks alone cannot distinguish these explanations.
+## Does a nearby stop imply a lower price?
 
-We studied 55,975 Taipei sales at 27,455 addresses from 2021 Q1 through 2026 Q3, with incomplete coverage. Among 4,555 top-floor walk-up sales, 2,344 mentioned 頂樓加蓋. The comparison group may include undisclosed extensions. Differences in renovation, reporting and immediate surroundings may also affect prices.
+![Evening-stop associations approach zero for walk-ups and mid-rises within 250 m cells. High-rises retain a negative association.](final_project/report/housing/figures/local_services.png)
 
-## How we checked the answer
+For walk-ups, being 100 metres closer to an evening stop was associated with a 5.66% lower fitted price within districts. Within 250 m grid cells, the estimate moved to +0.18% (95% interval −0.67% to +1.04%). The local high-rise estimate remained negative at −2.49%. A distance can help predict where a property sits in the city even when nearby properties show little price difference.
 
-All [five models](final_project/UNIFIED.md) used the same sales. M3 already predicted prices nearly as well as M5. We use M5 because it lets the extension association vary with size and building type. At 30 坪, dividing the fitted log price difference by the log price change for moving 100 metres closer gives 100 × 0.048235 / 0.013972 ≈ 345 metres.
+We found insufficient evidence that management registration changes the waste-access relationships (joint p = 0.176). Registration tells us little about who actually takes out the rubbish. A follow-up study could verify disposal rooms, operating hours and routes.
 
-Resampling whole addresses 999 times yielded a 95% interval of 257 to 434 metres. That agrees closely with the table. Changing model assumptions matters more, especially for small homes. District comparisons become unreliable where MRT proximity has little relationship with price. The age comparison even changes sign under alternative assumptions. Distance to a garbage stop alone cannot tell us whether residents personally meet the truck.
+## What the records leave out
 
-**The clearest finding is the size pattern.** It survives the alternative model, though its magnitude changes. These comparisons describe sale prices and cannot tell a household how much to pay.
+We combined Ministry of the Interior sales with Taipei City address and service data across 12 districts from 2021 Q1 to 2026 Q3. Coverage in 2026 is incomplete. Straight-line distances may miss road barriers or historical changes in service locations. Sales reveal associations, while a buyer survey could establish which features people considered.
 
-## Reproduce the analysis
+A secondary illustration on page 15 puts a 30-ping walk-up’s rooftop disclosure gap in familiar units. The fitted 4.94% difference corresponds to about 345 metres of MRT proximity in M5. It does not measure how far anyone would walk.
 
-To refit all five models and check the disclosure medians in base R, open `pba-project-team14.Rproj` in RStudio and run this in the Console from the project root.
-
-```r
-source("final_project/report/pba.R", encoding = "UTF-8")
-```
-
-[Run in RStudio](final_project/report/PBA.md) · [Match code to results](final_project/report/WALKTHROUGH.md) · [Report and showcase](final_project/report/README.md) · [Quarto source](final_project/report/housing/Team14_Merged.qmd) · [42 estimates](final_project/report/figures/estimates_R.csv) · [Data preparation and sources](final_project/README.md)
-
-ChatGPT and Codex assisted with framing, source searches, data processing, modelling, interpretation, writing, graphics and presentation preparation. See the report for limitations and references.
+[Reproduce the analysis](final_project/README.md) · [Report source](final_project/report/housing/Team14_Merged.qmd) · [Verification](final_project/report/housing/VERIFICATION.md) · [AI disclosure](final_project/report/housing/AI_USE.md) · [Team Q&A](final_project/report/housing/QA.md)

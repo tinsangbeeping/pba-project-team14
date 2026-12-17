@@ -2,19 +2,21 @@
 
 [Final report, 18 pages](report/housing/Team14_Merged.pdf) · [Report source](report/housing/Team14_Merged.qmd) · [Analysis and printing](report/housing/README.md)
 
-[A1 poster](report/housing/Team14_Poster_A1.pdf) · [Eight A4 sheets with trim marks](report/housing/Team14_A4_8_Trim.pdf) · [Eight borderless A4 sheets](report/housing/Team14_A4_8_Borderless.pdf)
+[A1 poster](report/housing/Team14_Landscape_A1.pdf) · [Eight portrait A4 panels](report/housing/Team14_8xA4.pdf)
 
 The final analysis compares 55,975 Taipei transactions at 27,455 addresses. Waste access, management and extension disclosures together reduce held-out RMSE by 1.12% beyond conventional characteristics. The local waste-access association varies by building type.
+
+[Digital showcase](report/showcase.pdf) · [Evidence by page](report/housing/TRACE.md) · [R and Python checks](report/housing/VERIFICATION.md) · [Rehearsal](report/housing/QA.md)
 
 ## Start in RStudio
 
 Open `pba-project-team14.Rproj` and run the following from the repository root.
 
 ```r
-source("final_project/report/pba.R", encoding = "UTF-8")
+source("final_project/report/housing/compare.R", encoding = "UTF-8")
 ```
 
-This refits M1–M5 in base R using 55,975 sales at 27,455 addresses. The script reads the cleaned data and saved address partitions directly. See the [RStudio guide](report/PBA.md) for setup and the [walkthrough](report/WALKTHROUGH.md) to match the output to the paper and poster.
+This sources pba.R, checks the conventional, services and M6 comparisons and refits M1–M5 in base R using 55,975 sales at 27,455 addresses. The script reads the cleaned data and saved address partitions directly. See the [RStudio guide](report/PBA.md) for setup and the [walkthrough](report/WALKTHROUGH.md) to match the output to the paper and poster.
 
 ## Follow the evidence
 

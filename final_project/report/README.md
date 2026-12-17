@@ -2,7 +2,7 @@
 
 [Final report, 18 pages](housing/Team14_Merged.pdf) · [Report source](housing/Team14_Merged.qmd) · [Analysis and printing](housing/README.md)
 
-[A1 poster](housing/Team14_Poster_A1.pdf) · [Eight A4 sheets with trim marks](housing/Team14_A4_8_Trim.pdf) · [Eight borderless A4 sheets](housing/Team14_A4_8_Borderless.pdf)
+[A1 poster](housing/Team14_Landscape_A1.pdf) · [Eight portrait A4 panels](housing/Team14_8xA4.pdf)
 
 The final analysis compares 55,975 Taipei transactions at 27,455 addresses. Waste access, management and extension disclosures together reduce held-out RMSE by 1.12% beyond conventional characteristics. The local waste-access association varies by building type.
 
@@ -10,13 +10,8 @@ The final analysis compares 55,975 Taipei transactions at 27,455 addresses. Wast
 
 Start with [RStudio setup](PBA.md) and the [code walkthrough](WALKTHROUGH.md). Use [the final report instructions](housing/README.md) to run the conventional and services comparisons, rebuild the 18-page report and print the poster.
 
-## Supplementary material
+## Digital showcase
 
-The [digital showcase](showcase.pdf) illustrates the comparison between rooftop disclosures and MRT proximity. Its [Quarto source](showcase.qmd) uses the [R estimates](figures/estimates_R.csv). To refresh the diagnostics, run `source("final_project/report/inspect.R", encoding="UTF-8")` from the project root.
+[Five-screen PDF](showcase.pdf) · [Editable source](showcase.qmd) · [Evidence map](housing/TRACE.md) · [Q&A](housing/QA.md) · [AI disclosure](housing/AI_USE.md)
 
-To rebuild the supplementary PDF, run these commands from this folder with Quarto, R, knitr, rmarkdown and WeasyPrint installed.
-
-```sh
-quarto render showcase.qmd
-python print.py
-```
+Run `python print.py` from this folder with Pandoc, WeasyPrint and Lato installed. This renders the five 16:9 pages using the stored figures. For HTML, run `quarto render showcase.qmd`. To refresh the statistical diagnostics, run `source("final_project/report/inspect.R", encoding="UTF-8")` from the repository root.

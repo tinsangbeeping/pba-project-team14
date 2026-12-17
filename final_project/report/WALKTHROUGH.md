@@ -1,6 +1,6 @@
 # How to defend the analysis in RStudio
 
-Open [pba.R](pba.R) beside the [A1 poster](housing/Team14_Poster_A1.pdf). Run the numbered sections in order, or run the whole file once and use the checks below in the Console. Work from the repository root.
+Open [pba.R](pba.R) beside the [A1 poster](housing/Team14_Landscape_A1.pdf). Run the numbered sections in order, or run the whole file once and use the checks below in the Console. Work from the repository root.
 
 ```r
 source("final_project/report/pba.R", encoding = "UTF-8")
@@ -13,7 +13,7 @@ source("final_project/report/pba.R", encoding = "UTF-8")
 | `nrow(d)`, `G`, `counts`, `medians` | 4–5, 13 | How the sample narrows to 55,975 sales, including 4,555 top-floor walk-ups |
 | `formula(M5)`, `models` | 6–8 | Why the building-type gap shrinks |
 | [Comparison code](housing/compare.py), [gains](housing/gains.csv) | 9–10 | Why RMSE falls by 1.12% |
-| [Grid estimates](../output/unified_effects.csv), [joint tests](housing/tests.csv) | 11–12 | How neighbourhood controls and management change the comparison |
+| [Grid estimates](../output/unified_effects.csv), [grid test](../output/unified_tests.csv), [management test](housing/tests.csv) | 11–12 | How neighbourhood controls and management change the comparison |
 | [Clustered errors](check_se.R), [diagnostics](checks.R) | 13–14 | What the fitted coefficients and prediction errors mean |
 | `headline`, [bootstrap](bootstrap.R) | 15, 18 | How 4.94% translates to 345 m and how uncertainty is measured |
 
