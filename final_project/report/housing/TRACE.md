@@ -2,7 +2,7 @@
 
 [Read the 18-page report](Team14_Merged.pdf) · [Editable source](Team14_Merged.qmd) · [Build instructions](../README.md#build-the-pdf)
 
-Pages 1–16 reproduce the imported report, including its title, subtitle, original contents, page order and disclosure. Appendix A on page 17 adds a summary, Table 7A and the grid joint test. Appendix B on page 18 explains the distance interval. Both appendices use existing estimates. The original contents list covers the original paper.
+Pages 1–16 retain the imported report's subtitle, original contents, page order and disclosure. The final title has been updated to “The Value of Space and Accessibility in Taipei’s Housing Market”; the analysis is unchanged. Appendix A on page 17 adds a summary, Table 7A and the grid joint test. Appendix B on page 18 explains the distance interval. Both appendices use existing estimates. The original contents list covers the original paper.
 
 [Verification](#verification) · [Run the analysis](../README.md)
 
@@ -10,13 +10,13 @@ Pages 1–16 reproduce the imported report, including its title, subtitle, origi
 
 - [Archived 16-page source and PDF](https://github.com/tinsangbeeping/pba-project-team14/tree/c05587b8226e737fdfd825ce749510a179127c39/final_project/report/housing/drafts/16-page) · The archived revision has different AI disclosure wording on page 16 from the imported PDF. Their extracted analytical text matches.
 - [Archived 15-page alternative](https://github.com/tinsangbeeping/pba-project-team14/tree/c05587b8226e737fdfd825ce749510a179127c39/final_project/report/housing/drafts/15-page) · Source of the additional omission table and appendix approach.
-- [First merged revision](https://github.com/tinsangbeeping/pba-project-team14/tree/9c1960019f41802d8b878858eb3dad2be4cbc5ce/final_project/report/housing) · This earlier merge changed the title and pagination. The active paper restores the imported title and pages. Historic drafts are retained in Git history.
+- [First merged revision](https://github.com/tinsangbeeping/pba-project-team14/tree/9c1960019f41802d8b878858eb3dad2be4cbc5ce/final_project/report/housing) · This earlier merge changed the title and pagination. The active paper restores the imported pages; its title was subsequently updated at the team's request. Historic drafts are retained in Git history.
 
 ## Trace a number to its source
 
 | Imported page → merged page | What changed or stayed | Computation and evidence |
 |---|---|---|
-| 1–2 → 1–2 | Original title and contents | The supplemental summary on p. 17 draws on pp. 8–10. |
+| 1–2 → 1–2 | Updated title; original contents | The supplemental summary on p. 17 draws on pp. 8–10. |
 | 3–5 → 3–5 | Motivation and sample | [Milestone 4](../../../milestone/archive/milestone4_submission_2page.pdf), [sample construction](../../11_garbage.py), [sample check](sample.py), [working data](../../output/garbage_sales.csv.gz) |
 | 6–8 → 6–8 | M1–M5 and high-rise gap | [pba.R](../pba.R), [17_unified.py](../../17_unified.py), [high_vs_walkup in M1 and M2](../../output/unified_effects.csv), [model metrics](../../output/unified_models.csv) |
 | 9 → 9 | Reordered baseline and 1.12% gain | [compare.py](compare.py), [folds](../../output/door_folds.txt), [models](models.csv), [paired gains](gains.csv), [joint tests](tests.csv). Divide the Conventional → M5 gain by conventional RMSE. |

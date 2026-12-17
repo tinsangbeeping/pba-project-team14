@@ -6,7 +6,7 @@
 
 [**Open the current report on main**](https://github.com/tinsangbeeping/pba-project-team14/blob/main/final_project/report/housing/Team14_Merged.pdf) · [Editable QMD](final_project/report/housing/Team14_Merged.qmd)
 
-Pages 1–16 retain the imported paper in full. The supplemental analyses follow on pages 17–18. Use [main](https://github.com/tinsangbeeping/pba-project-team14/tree/main) for the report and [team14-merged-report](https://github.com/tinsangbeeping/pba-project-team14/tree/team14-merged-report) for the eight-panel poster. The older final-project-preparation branch preserves the earlier analysis.
+Pages 1–16 retain the imported paper with its updated title, “The Value of Space and Accessibility in Taipei’s Housing Market.” The supplemental analyses follow on pages 17–18. Use [main](https://github.com/tinsangbeeping/pba-project-team14/tree/main) for the report and [team14-merged-report](https://github.com/tinsangbeeping/pba-project-team14/tree/team14-merged-report) for the eight-panel poster. The older final-project-preparation branch preserves the earlier analysis.
 
 [Landscape A1 poster](https://github.com/tinsangbeeping/pba-project-team14/blob/team14-merged-report/final_project/report/housing/Team14_Landscape_A1.pdf) · [Eight A4 panels](https://github.com/tinsangbeeping/pba-project-team14/blob/team14-merged-report/final_project/report/housing/Team14_8xA4.pdf) · [Screen presentation](final_project/report/showcase.pdf) · [Code and evidence](final_project/report/housing/TRACE.md)
 

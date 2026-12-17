@@ -1,5 +1,5 @@
 ---
-pagetitle: "Beyond Location: Taipei Housing Prices"
+pagetitle: "The Value of Space and Accessibility in Taipei’s Housing Market"
 format:
   html:
     theme: none
@@ -9,7 +9,7 @@ format:
 ---
 
 ```{=html}
-<section style="padding-top:25mm"><main><h1 style="text-align:left">Team 14 &nbsp; Beyond Location: Taipei Housing Prices</h1>
+<section style="padding-top:25mm"><main><h1 style="text-align:left">Team 14 &nbsp; The Value of Space and Accessibility in Taipei’s Housing Market</h1>
 <p><em>Do everyday services and additional space help explain prices?</em></p>
 <p>Course &nbsp; <em>Programming for Business Analytics</em></p>
 <p>National Tsing Hua University &nbsp; · &nbsp; ISS4066</p>
