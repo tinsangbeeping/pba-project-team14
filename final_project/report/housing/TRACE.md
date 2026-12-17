@@ -75,3 +75,20 @@ The separate R run of [bootstrap.R](../bootstrap.R) reproduced all 999 saved dra
 For the geographic check, five of the six city resources matched the recorded hashes. The current waste schedule contained one malformed latitude. Removing the surrounding space and trailing comma from that field in a temporary copy allowed steps 08–18 to run. Compared with the shared file, three nearest-stop distances and 42 counts of stops within 300 m changed. The evening distances, common sample and reported model results were unchanged. The shared data and the original scripts were left intact.
 
 Step 17 with reconstructed coordinates and the shared sales reproduced the seven unified tables, including the 250 m grid rows. The joint test for evening distance by building type gave F(2, 27454) = 8.8542 and p = 0.000143. The standard quick check skips these rows because the public table omits precise coordinates.
+
+
+### Windows / Positron replication (17 December 2026)
+
+A team member reported successful local output from Python 3.12.6, the base-R comparison, the independent clustered-SE check, the R diagnostics, and the full bootstrap. The Python verification printed all 12 PASS lines; the comparison printed its PASS line for model metrics, four clustered tests and four RMSE differences. The 999 regenerated distance draws gave 256.8705–433.8527 m. This confirms the reported endpoints, not a byte-for-byte comparison of the Windows file. This local run used the shared sample; it did not rebuild the raw coordinates.
+
+After that run, the plotting call in pba.R was qualified as graphics::axis to prevent the figure helper from masking it in a reused R session. Step 08 now normalizes the documented trailing comma in latitude strings, rejects missing values and retains the coordinate checks. The normalization was tested on representative strings, but the revised full raw pipeline has not yet been run end-to-end. Setup no longer requires optional poster files. No models, saved estimates or report pages were changed. The published paper retains its historical pinned links; use the [current main branch](https://github.com/tinsangbeeping/pba-project-team14/tree/main) for subsequent code fixes.
+
+## Final submission readiness
+
+The [course instructions](https://j1yoo.github.io/teaching/pba-milestones/) and [course page / AI policy](https://j1yoo.github.io/teaching/pba/) distinguish the paper, code, showcase, peer evaluation and AI-use requirements. The final rubric and upload details are on eeclass.
+
+- Report and public article: [18-page PDF](Team14_Merged.pdf), [source](Team14_Merged.qmd), [public README](../../../README.md).
+- Reproducibility: use the commands above and the [analysis guide](../README.md). The raw rebuild is separate from the quick check and should run in a separate copy.
+- AI assistance: the [disclosure](AI_USE.md) is the public summary; the team must privately supply the original AI responses and its own critical evaluation and contributions as required. Do not publish private chat records, student identifiers or peer ratings in Git.
+- Showcase: [four-person rehearsal and questions](../../presentation/QA.md); each member should be ready to explain the data, methods, results and limitations.
+- Before submitting: the team must check the actual eeclass rubric, confirm each member's contribution and complete the upload and peer evaluation. This record does not certify that those steps have been completed.
