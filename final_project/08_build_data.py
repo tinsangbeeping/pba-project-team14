@@ -157,7 +157,8 @@ write(pd.DataFrame([(f.name,f.stat().st_size,hashlib.sha256(f.read_bytes()).hexd
 normalised = latitude_text.ne(latitude_clean).sum()
 if normalised:
     print(f'Normalized {normalised} waste latitude field(s) with a trailing comma.')
-w['緯度'] = pd.to_numeric(latitude_clean, errors='raise')
+w['緯度'] = pd.to_numeric(latitude_clean, errors='raise').astype(float)
+assert w['緯度'].notna().all(), 'Missing waste latitude; review source CSV.'
 w['door_key']=[key(i,j) for i,j in zip(w.行政區,w.地點)]
 keys.update(w.door_key)
 keys.discard('')
