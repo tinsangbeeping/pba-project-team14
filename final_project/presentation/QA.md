@@ -1,13 +1,13 @@
 # Team 14 · Four-person showcase rehearsal
 
-Use the three-column research poster: left (question, data and descriptive evidence), centre (method, prediction and diagnostics), right (local geography, additional space and conclusion). These are proposed speaking roles; each person should understand the entire poster.
+Use the [current poster speaking guide](../poster/README.md) to choose one of four speaking parts. The actual poster has three columns; the roles follow its reading order. Everyone should understand the entire poster.
 
-| Speaker | Poster sections | Opening explanation | Evidence |
+| Speaker | Poster sections | Main responsibility | Evidence |
 |---|---|---|---|
-| A · Motivation and conclusion | Left opening; right conclusion | Two homes can be equally close to the MRT yet have different routines for waste disposal. We asked what these less visible features add to predictions. The gain is modest, and the local context matters. | pp. 3, 15 |
-| B · Data and building type | Left column | Of 70,168 screened sales, 69,148 matched a unique location and 55,975 also had age and floor data. The high-rise gap fell from 44.65% to 9.65% after adjusting five groups of characteristics together. | pp. 4–5, 8 |
-| C · Services and neighbourhoods | Right column, local geography | The walk-up evening-stop estimate moved from −5.66% to +0.18% within 250 m cells. A registered organization does not guarantee shared disposal. We cannot conclude that private services replace public collection. | pp. 10–11, 17 |
-| D · Validation and uncertainty | Centre column; right equivalent-distance interval | We held out whole addresses. RMSE fell from 17.7301 to 17.5318 in units of NT$10,000 per ping. That is a 1.12% improvement. The paired 95% interval for the reduction is NT$1,195–2,781 per ping. | pp. 7, 9, 17–18 |
+| A | Left upper boxes and sample strip | Research question, motivation and data construction | pp. 3–5 |
+| B | Left lower boxes and centre method box | Descriptive evidence, building-type gap and model design | pp. 6–8, 12 |
+| C | Centre remaining boxes | Headline predictive gain, robustness and diagnostics | pp. 9, 13, 17 |
+| D | Right column | Local geography, management, additional space and conclusion | pp. 10–11, 14–15, 17–18 |
 
 ## Questions to rotate among all four speakers
 
@@ -33,4 +33,4 @@ Use the three-column research poster: left (question, data and descriptive evide
 
 ## Rehearsal
 
-Give each speaker about 25 seconds, then rotate the questions. A good answer includes one number, its unit, a limitation and the report page where it can be checked.
+Use the speaking guide for a full rehearsal, then practice a 25-second condensed explanation per speaker and rotate the questions. A good answer includes one number, its unit, a limitation and the report page where it can be checked.
