@@ -8,7 +8,7 @@
 
 Pages 1–16 retain the imported paper with its updated title, “The Value of Space and Accessibility in Taipei’s Housing Market.” The supplemental analyses follow on pages 17–18. Use [main](https://github.com/tinsangbeeping/pba-project-team14/tree/main) for the report and current research poster. The team14-merged-report branch preserves the earlier poster; the older final-project-preparation branch preserves the earlier analysis.
 
-[Landscape A1 poster](final_project/report/housing/Team14_Poster_A1.pdf) · [Eight A4 sheets (trim margins)](final_project/report/housing/Team14_A4_8_Trim.pdf) · [Eight A4 sheets (borderless)](final_project/report/housing/Team14_A4_8_Borderless.pdf) · [Editable poster HTML](final_project/report/housing/Team14_Poster_A1.html) · [Screen presentation](final_project/report/showcase.pdf) · [Code and evidence](final_project/report/housing/TRACE.md)
+[**Poster speaking guide (four speakers)**](final_project/poster/) · [Landscape A1 poster](final_project/report/housing/Team14_Poster_A1.pdf) · [Eight A4 sheets (trim margins)](final_project/report/housing/Team14_A4_8_Trim.pdf) · [Eight A4 sheets (borderless)](final_project/report/housing/Team14_A4_8_Borderless.pdf) · [Editable poster HTML](final_project/report/housing/Team14_Poster_A1.html) · [Screen presentation](final_project/report/showcase.pdf) · [Code and evidence](final_project/report/housing/TRACE.md)
 
 Two apartments can be the same distance from the MRT, yet their residents may have very different evenings. One household can leave rubbish in a shared room. Another must meet a truck after work. Do public collection locations, building management and records of additional space tell us anything about prices once we know the usual housing characteristics?
 
